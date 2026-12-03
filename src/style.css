@@ -93,8 +93,8 @@ a{color:var(--ink)}
 .pring-bg{fill:none;stroke:var(--hair);stroke-width:2.5}
 .pring-fg{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:69.12;transition:stroke-dashoffset .3s ease}
 .pring-ck{fill:none;stroke:var(--accent-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.fticks{display:none;gap:2.5px;margin:2px 0 0}
-.fticks i{width:4px;height:12px;border-radius:1.5px;background:var(--hair);transition:background .2s ease}
+.fticks{display:none;gap:2px;margin:2px 0 0;flex-wrap:nowrap}
+.fticks i{flex:1 1 0;min-width:2px;height:12px;border-radius:1.5px;background:var(--hair);transition:background .2s ease}
 .fticks i.f{background:var(--accent)}
 @media (max-width:719px){
   .pring{display:flex}
@@ -110,26 +110,23 @@ a{color:var(--ink)}
 .pgrab i{width:40px;height:5px;border-radius:3px;background:var(--ink-4)}
 .psheet-head{display:flex;align-items:center;justify-content:space-between;touch-action:none}
 .psheet-head h2{margin:0;font-family:var(--display);font-weight:400;font-size:21px;letter-spacing:-.025em}
-.pclose{all:unset;cursor:pointer;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--ink-2);-webkit-tap-highlight-color:transparent}
-.pclose:hover{color:var(--ink)}
-.pclose svg{width:18px;height:18px}
-.pbig{margin:8px 0 14px;color:var(--accent-ink);font-weight:600}
-.pticks{display:flex;flex-wrap:wrap;gap:3px;padding-bottom:8px}
-.pticks i{width:5px;height:14px;border-radius:1.5px;background:var(--hair)}
+.pclose{display:none}
+.pbig{margin:0;color:var(--accent-ink);font-weight:600;font-size:13px;white-space:nowrap}
+.pticks{display:flex;flex-wrap:nowrap;gap:2px;padding:14px 0 8px}
+.pticks i{flex:1 1 0;min-width:2px;height:14px;border-radius:1.5px;background:var(--hair)}
 .pticks i.f{background:var(--accent)}
 @media (min-width:720px){.pscrim{display:none}}
 
 /* PDF resources */
 .pdfs{display:flex;flex-direction:column;gap:10px;margin-top:14px}
-.pdfcard{display:flex;align-items:center;gap:14px;border:1px solid var(--hair);padding:12px 14px;text-decoration:none;color:var(--ink);transition:border-color .15s ease,background .15s ease}
-.pdfcard:hover{border-color:var(--accent);background:var(--raised)}
+.pdfcard{display:flex;align-items:center;gap:14px;border:1px solid var(--hair);padding:12px 14px;color:var(--ink)}
 .pdf-ic{flex:0 0 auto;width:40px;height:40px;border:2px solid var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;letter-spacing:.08em}
 .pdf-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .pdf-title{font-weight:600;font-size:14px;line-height:20px}
 .pdf-sub{font-size:12px;line-height:16px;color:var(--ink-2)}
-.pdf-act{font-size:12px;font-weight:600;color:var(--accent-ink);white-space:nowrap}
-.pdf-dl{font-size:12px;font-weight:600;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ink-4)}
-.pdf-dl:hover{color:var(--ink)}
+.pdf-actions{flex:0 0 auto;display:flex;gap:14px;white-space:nowrap}
+.pdf-actions a{font-size:12px;font-weight:600;color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ink-4)}
+.pdf-actions a:hover{text-decoration-color:currentColor}
 @media (max-width:420px){.brand img{height:11px}}
 
 .chk{all:unset;cursor:pointer;flex:0 0 auto;width:30px;height:30px;margin-top:0;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--ink-4)}

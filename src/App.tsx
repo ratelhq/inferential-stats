@@ -6,6 +6,10 @@ type Chapter = { n: number; title: string; desc: string; videos: Video[] }
 const CH = chapters as Chapter[]
 const VIDEOS: Video[] = CH.flatMap((c) => c.videos)
 const PDF = 'guide-examen-v5.3.pdf'
+const COURSE_PDFS = [
+  { file: 'cours-probabilites-statistique-2026-2027.pdf', dl: 'Cours_Probabilites_Statistique_Moussaten_2026-2027.pdf', title: 'Probabilités & Statistique · Cours et exercices', sub: 'S. Moussaten · FSAC · 2026-2027 · 72 pages' },
+  { file: 'cours-statistique-inferentielle-BD2C.pdf', dl: 'Cours_Statistique_Inferentielle_BD2C_Moussaten.pdf', title: 'Statistique inférentielle · Cours et exercices', sub: 'S. Moussaten · Master BD2C · 93 pages' },
+]
 const YT_HOST = (() => { try { const q = new URLSearchParams(location.search).get('player'); if (q === 'youtube') localStorage.setItem('stats:player', 'youtube'); if (q === 'private') localStorage.removeItem('stats:player'); return localStorage.getItem('stats:player') === 'youtube' ? 'https://www.youtube.com' : 'https://www.youtube-nocookie.com' } catch { return 'https://www.youtube-nocookie.com' } })()
 const KEY = 'stats:v3'
 const OLD_KEY = 'stats:v2'
@@ -284,21 +288,45 @@ export default function App() {
       <section className="group">
         <hgroup className="ghead">
           <p className="glabel">Ressources PDF</p>
+          <h2 className="gheading">Cours du professeur</h2>
+        </hgroup>
+        <div className="pdfs">
+          {COURSE_PDFS.map((d) => (
+            <div className="pdfcard" key={d.file}>
+              <span className="pdf-ic" aria-hidden="true">PDF</span>
+              <span className="pdf-meta">
+                <span className="pdf-title">{d.title}</span>
+                <span className="pdf-sub">{d.sub}</span>
+              </span>
+              <span className="pdf-actions">
+                <a href={asset(d.file)} target="_blank" rel="noopener noreferrer">Ouvrir</a>
+                <a href={asset(d.file)} download={d.dl}>Télécharger</a>
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="group">
+        <hgroup className="ghead">
+          <p className="glabel">Pour l'examen</p>
           <h2 className="gheading">Guide d'examen</h2>
         </hgroup>
         <p className="sub" style={{ margin: 0 }}>
-          Guide d'examen de Statistique inférentielle (BD2C), version 5.3. Les vidéos couvrent le cours, mais pas les tables statistiques (loi normale, Student, khi-deux, Fisher). Vérifie si les tables sont fournies à l'examen, sinon imprime-les.
+          Guide d'examen de Statistique inférentielle (BD2C), version 5.3, conçu par Class d'après le cours du professeur. Les vidéos couvrent le cours, mais pas les tables statistiques (loi normale, Student, khi-deux, Fisher). Vérifie si les tables sont fournies à l'examen, sinon imprime-les.
         </p>
         <div className="pdfs">
-          <a className="pdfcard" href={asset(PDF)} target="_blank" rel="noopener noreferrer">
+          <div className="pdfcard">
             <span className="pdf-ic" aria-hidden="true">PDF</span>
             <span className="pdf-meta">
               <span className="pdf-title">Guide d'examen · Statistique inférentielle</span>
-              <span className="pdf-sub">BD2C · version 5.3 · 48 pages</span>
+              <span className="pdf-sub">par Class · d'après le cours · v5.3 · 48 pages</span>
             </span>
-            <span className="pdf-act">Ouvrir</span>
-          </a>
-          <a className="pdf-dl" href={asset(PDF)} download="Guide_Examen_Statistique_Inferentielle_BD2C_v5.3.pdf">Télécharger le guide</a>
+            <span className="pdf-actions">
+              <a href={asset(PDF)} target="_blank" rel="noopener noreferrer">Ouvrir</a>
+              <a href={asset(PDF)} download="Guide_Examen_Statistique_Inferentielle_BD2C_v5.3.pdf">Télécharger</a>
+            </span>
+          </div>
         </div>
       </section>
 
@@ -308,11 +336,8 @@ export default function App() {
             <div className="pgrab" {...pdrag} aria-hidden="true"><i /></div>
             <div className="psheet-head" {...pdrag}>
               <h2>Progression</h2>
-              <button type="button" className="pclose" onClick={() => setShowProg(false)} aria-label="Fermer" title="Fermer">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-              </button>
+              <span className="pbig">{done.size} sur {total} vues</span>
             </div>
-            <p className="pbig">{done.size} sur {total} vues</p>
             <div className="pticks">{VIDEOS.map((v) => <i key={v.id} className={done.has(v.id) ? 'f' : ''} />)}</div>
           </div>
         </div>
