@@ -221,12 +221,13 @@ export default function App() {
         <div className="tprog" role="img" aria-label={`${done.size} sur ${total} vues`} title={`${done.size} sur ${total} vues`}>
           {VIDEOS.map((v) => <i key={v.id} className={done.has(v.id) ? 'f' : ''} />)}
         </div>
+        <div className="tacts">
         <button type="button" className="pring" onClick={() => setShowProg(true)} aria-label={`Progression : ${done.size} sur ${total} vues`} title="Progression">
-          <svg viewBox="0 0 28 28" aria-hidden="true">
-            <circle className="pring-bg" cx="14" cy="14" r="11" />
-            <circle className="pring-fg" cx="14" cy="14" r="11" style={{ strokeDashoffset: 69.12 * (1 - done.size / total) }} transform="rotate(-90 14 14)" />
-            <path className="pring-ck" d="m9.4 14.2 3.1 3.1 6.1-6.5" />
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <circle className="pring-bg" cx="10" cy="10" r="8" />
+            <circle className="pring-fg" cx="10" cy="10" r="8" style={{ strokeDashoffset: 50.27 * (1 - done.size / total) }} transform="rotate(-90 10 10)" />
           </svg>
+          <span className="pring-n">{done.size}/{total}</span>
         </button>
         <button type="button" className="theme" onClick={flip} aria-label={theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'} title={theme === 'dark' ? 'Mode clair' : 'Mode sombre'}>
           {theme === 'dark' ? (
@@ -235,12 +236,15 @@ export default function App() {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
           )}
         </button>
+        </div>
       </div>
     </div>
     <main className="card" lang="fr">
       <header className="header">
+        <svg className="hero-mark" viewBox="0 0 40 24" fill="none" aria-hidden="true"><path d="M2 20h36" stroke="var(--hair)" strokeWidth="2" strokeLinecap="round"/><path d="M4 20c6 0 8-16 16-16s10 16 16 16" stroke="var(--accent)" strokeWidth="2.2" strokeLinecap="round"/></svg>
         <h1 className="title">Réviser Probas &amp; Stats en vidéo</h1>
         <p className="fact">{total} vidéos, dans l'ordre du cours<span className="mseen"> · {done.size} sur {total} vues</span></p>
+        <div className="chips" aria-hidden="true"><span>4 chapitres</span><span>FR &amp; Darija</span><span>YouTube</span></div>
         <div className="pbar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Progression"><i style={{ width: `${pct}%` }} /></div>
         <p className="intro">
           Une playlist YouTube qui suit chapitre par chapitre le cours de Probabilités &amp; Statistique (Master BD2C M2). Toutes les vidéos sont en français ou en darija. Regarde-les dans l'ordre, du chapitre 1 au chapitre 4.
