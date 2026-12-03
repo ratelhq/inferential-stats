@@ -73,9 +73,10 @@ export default function App() {
   const maxW = () => Math.max(560, Math.min(1400, window.innerWidth - 32, Math.floor((window.innerHeight - 32 - 190) * 16 / 9)))
   const rz = useRef<{ x: number; w: number } | null>(null)
   const rzDown = (e: React.PointerEvent) => { e.preventDefault(); (e.target as HTMLElement).setPointerCapture(e.pointerId); rz.current = { x: e.clientX, w: pw } }
-  const rzMove = (e: React.PointerEvent) => { const r = rz.current; if (!r) return; setPw(Math.max(560, Math.min(maxW(), Math.round(r.w + (e.clientX - r.x) * 2)))) }
-  const rzUp = () => { if (rz.current) { rz.current = null; try { localStorage.setItem('stats:pw', String(pw)) } catch { /* ignore */ } } }
-  const rzReset = () => { setPw(880); try { localStorage.removeItem('stats:pw') } catch { /* ignore */ } }
+  const pwRef = useRef(pw)
+  const rzMove = (e: React.PointerEvent) => { const r = rz.current; if (!r) return; const w = Math.max(560, Math.min(maxW(), Math.round(r.w + (e.clientX - r.x) * 2))); pwRef.current = w; closeRef.current?.style.setProperty('--pw', w + 'px') }
+  const rzUp = () => { if (rz.current) { rz.current = null; setPw(pwRef.current); try { localStorage.setItem('stats:pw', String(pwRef.current)) } catch { /* ignore */ } } }
+  const rzReset = () => { pwRef.current = 880; setPw(880); try { localStorage.removeItem('stats:pw') } catch { /* ignore */ } }
   const toggle = (id: string) => { setPop(id); setDone((p) => { const s = new Set(p); s.has(id) ? s.delete(id) : s.add(id); return s }) }
   const total = VIDEOS.length
   const pct = Math.round((done.size / total) * 100)
@@ -125,6 +126,9 @@ export default function App() {
   const drag = { onPointerDown: onDown, onPointerMove: onMove, onPointerUp: onUp, onPointerCancel: onUp }
 
   const open = watch !== null
+  const readyRef = useRef(false)
+  const [vidErr, setVidErr] = useState(false)
+  useEffect(() => { document.documentElement.classList.toggle('modal-open', open); return () => document.documentElement.classList.remove('modal-open') }, [open])
   useEffect(() => {
     if (!open) return
     const prevFocus = document.activeElement as HTMLElement | null
@@ -148,6 +152,9 @@ export default function App() {
       f.title = 'Vidéo'
       host.appendChild(f)
     }
+    readyRef.current = false
+    setVidErr(false)
+    const slow = window.setTimeout(() => { if (!dead && !readyRef.current) fallback() }, 8000)
     const make = () => {
       if (dead) return
       const el = document.createElement('div')
@@ -156,13 +163,16 @@ export default function App() {
       ytRef.current = new w.YT.Player(el, {
         host: 'https://www.youtube-nocookie.com',
         videoId: start,
-        playerVars: { autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1, fs: 1 },
+        playerVars: { autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1, fs: 1, origin: window.location.origin },
         events: {
           onReady: (e: any) => {
+            readyRef.current = true
+            try { e.target.playVideo() } catch { /* ignore */ }
             const f = e.target.getIframe?.() as HTMLIFrameElement | undefined
             if (f) { f.allowFullscreen = true; f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen'); f.setAttribute('allowfullscreen', '') }
           },
-          onStateChange: (e: any) => { if (e.data === 0) nextRef.current() },
+          onStateChange: (e: any) => { if (e.data === 0) nextRef.current(); if (e.data === 1 || e.data === 3) setVidErr(false) },
+          onError: () => setVidErr(true),
         },
       })
     }
@@ -178,13 +188,14 @@ export default function App() {
         document.head.appendChild(sc)
       }
     }
-    return () => { dead = true; try { ytRef.current?.destroy?.() } catch { /* ignore */ } ytRef.current = null; host.innerHTML = '' }
+    return () => { dead = true; window.clearTimeout(slow); try { ytRef.current?.destroy?.() } catch { /* ignore */ } ytRef.current = null; host.innerHTML = '' }
   }, [open])
   useEffect(() => {
     if (watch === null) return
     const id = watch || ''
     if (id && id !== ytVid.current) {
       ytVid.current = id
+      setVidErr(false)
       if (ytRef.current?.loadVideoById) ytRef.current.loadVideoById(id)
       else { const f = ytHost.current?.querySelector('iframe'); if (f) f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1` }
     }
@@ -282,7 +293,7 @@ export default function App() {
                 <span className="xt">Fermer</span>
               </button>
             </div>
-            <div className="frame" ref={ytHost} />
+            <div className="frame"><div className="yt" ref={ytHost} />{vidErr && cur && (<div className="verr"><p>Cette vidéo ne se lance pas ici.</p><a href={`https://www.youtube.com/watch?v=${cur.id}`} target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube</a></div>)}</div>
             <div className="ptitle" {...drag}>
               <span className="num">{cur.n}</span>
               <div><b>{cur.title}</b><small>{cur.channel} · {cur.lang}</small></div>
@@ -296,6 +307,9 @@ export default function App() {
               <button type="button" className={'btn mark' + (done.has(cur.id) ? ' on' : '') + (pop === cur.id ? ' pop' : '')} aria-pressed={done.has(cur.id)} onClick={() => toggle(cur.id)}>
                 <Seal />{done.has(cur.id) ? 'Vue' : 'Marquer comme vue'}
               </button>
+                          <a className="btn yt-open" href={`https://www.youtube.com/watch?v=${cur.id}`} target="_blank" rel="noopener noreferrer" title="Ouvrir sur YouTube (connecté, sans pubs avec Premium)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 4h6v6" /><path d="M20 4 10 14" /><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>YouTube
+              </a>
             </div>
           </div>
         </div>
