@@ -61,6 +61,21 @@ export default function App() {
 
   useEffect(() => { localStorage.setItem(KEY, JSON.stringify([...done])) }, [done])
   const [pop, setPop] = useState<string | null>(null)
+  const [scrolled, setScrolled] = useState(false)
+  const [showTop, setShowTop] = useState(false)
+  useEffect(() => {
+    const on = () => { const y = window.scrollY; setScrolled(y > 8); setShowTop(y > 700) }
+    on(); window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
+  const goTop = () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' })
+  const [pw, setPw] = useState<number>(() => { const v = Number(localStorage.getItem('stats:pw')); return v > 0 ? v : 880 })
+  const maxW = () => Math.max(560, Math.min(1400, window.innerWidth - 32, Math.floor((window.innerHeight - 32 - 190) * 16 / 9)))
+  const rz = useRef<{ x: number; w: number } | null>(null)
+  const rzDown = (e: React.PointerEvent) => { e.preventDefault(); (e.target as HTMLElement).setPointerCapture(e.pointerId); rz.current = { x: e.clientX, w: pw } }
+  const rzMove = (e: React.PointerEvent) => { const r = rz.current; if (!r) return; setPw(Math.max(560, Math.min(maxW(), Math.round(r.w + (e.clientX - r.x) * 2)))) }
+  const rzUp = () => { if (rz.current) { rz.current = null; try { localStorage.setItem('stats:pw', String(pw)) } catch { /* ignore */ } } }
+  const rzReset = () => { setPw(880); try { localStorage.removeItem('stats:pw') } catch { /* ignore */ } }
   const toggle = (id: string) => { setPop(id); setDone((p) => { const s = new Set(p); s.has(id) ? s.delete(id) : s.add(id); return s }) }
   const total = VIDEOS.length
   const pct = Math.round((done.size / total) * 100)
@@ -177,7 +192,7 @@ export default function App() {
 
   return (
     <>
-    <div className="topbar" lang="fr">
+    <div className={'topbar' + (scrolled ? ' scrolled' : '')} lang="fr">
       <div className="topbar-in">
         <div className="brand">
           <img src={asset(theme === 'dark' ? 'wordmark-dark.svg' : 'wordmark-light.svg')} alt="Inferential Statistics" />
@@ -252,9 +267,13 @@ export default function App() {
         </div>
       </section>
 
+      <button type="button" className={'totop' + (showTop && !cur ? ' show' : '')} onClick={goTop} aria-label="Remonter en haut de la page" title="Haut de page" tabIndex={showTop && !cur ? 0 : -1}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V6" /><path d="m6 11.5 6-6 6 6" /></svg>
+      </button>
+
       {cur && (
         <div className="scrim" onClick={() => setWatch(null)}>
-          <div className="player" ref={closeRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={cur.title} onClick={(e) => e.stopPropagation()}>
+          <div className="player" style={{ ["--pw" as any]: pw + "px" }} ref={closeRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={cur.title} onClick={(e) => e.stopPropagation()}>
             <div className="grab" {...drag} aria-hidden="true"><i /></div>
             <div className="ptop" {...drag}>
               <span className="pcount">Vidéo {cur.n} sur {total}</span>
@@ -267,6 +286,9 @@ export default function App() {
             <div className="ptitle" {...drag}>
               <span className="num">{cur.n}</span>
               <div><b>{cur.title}</b><small>{cur.channel} · {cur.lang}</small></div>
+            </div>
+            <div className="rz" role="separator" aria-label="Redimensionner la vidéo (double-clic pour réinitialiser)" title="Glisser pour redimensionner · double-clic : taille par défaut" onPointerDown={rzDown} onPointerMove={rzMove} onPointerUp={rzUp} onPointerCancel={rzUp} onDoubleClick={rzReset}>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M14 6 6 14M14 10l-4 4"/></svg>
             </div>
             <div className="pacts">
               <button type="button" className="btn" disabled={!prev} onClick={() => prev && setWatch(prev.id)}><ArrowL />Précédente</button>
