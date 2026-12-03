@@ -93,18 +93,13 @@ a{color:var(--ink)}
 .pring-bg{fill:none;stroke:var(--hair);stroke-width:2.5}
 .pring-fg{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:69.12;transition:stroke-dashoffset .3s ease}
 .pring-ck{fill:none;stroke:var(--accent-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.fticks{display:none;gap:2px;margin:2px 0 0;flex-wrap:nowrap}
-.fticks i{flex:1 1 0;min-width:2px;height:12px;border-radius:1.5px;background:var(--hair);transition:background .2s ease}
-.fticks i.f{background:var(--accent)}
 @media (max-width:719px){
   .pring{display:flex}
-  .topbar{border-bottom:2px solid var(--accent)}
   .mseen{display:none}
   .pbar{display:none}
-  .fticks{display:flex}
 }
 .pscrim{position:fixed;inset:0;z-index:40;background:rgba(24,14,11,.45);display:flex;align-items:flex-end;justify-content:center}
-.psheet{width:100%;max-width:560px;background:var(--page);border:2px solid var(--accent);border-bottom:0;padding:6px 20px max(20px,env(safe-area-inset-bottom));max-height:70vh;overflow:auto;animation:sheetup .25s ease-out}
+.psheet{width:100%;max-width:560px;background:var(--page);padding:6px 20px max(20px,env(safe-area-inset-bottom));max-height:70vh;overflow:auto;animation:sheetup .25s ease-out}
 @keyframes sheetup{from{transform:translateY(100%)}to{transform:none}}
 .pgrab{display:flex;justify-content:center;padding:8px 0 10px;touch-action:none;cursor:grab}
 .pgrab i{width:40px;height:5px;border-radius:3px;background:var(--ink-4)}
@@ -127,6 +122,12 @@ a{color:var(--ink)}
 .pdf-actions{flex:0 0 auto;display:flex;gap:14px;white-space:nowrap}
 .pdf-actions a{font-size:12px;font-weight:600;color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ink-4)}
 .pdf-actions a:hover{text-decoration-color:currentColor}
+@media (max-width:719px){
+  .pdfcard{flex-direction:column;align-items:stretch;gap:0;border-left:3px solid var(--accent);padding:14px 14px 12px 16px}
+  .pdf-ic{width:auto;height:auto;align-self:flex-start;padding:3px 7px;border-width:1.5px;font-size:9px;margin-bottom:10px}
+  .pdf-meta{margin-bottom:12px}
+  .pdf-actions{border-top:1px solid var(--hair);padding-top:10px;gap:18px}
+}
 @media (max-width:420px){.brand img{height:11px}}
 
 .chk{all:unset;cursor:pointer;flex:0 0 auto;width:30px;height:30px;margin-top:0;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--ink-4)}

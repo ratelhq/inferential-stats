@@ -5,7 +5,7 @@ type Video = { n: number; id: string; title: string; channel: string; lang: stri
 type Chapter = { n: number; title: string; desc: string; videos: Video[] }
 const CH = chapters as Chapter[]
 const VIDEOS: Video[] = CH.flatMap((c) => c.videos)
-const PDF = 'guide-examen-v5.3.pdf'
+const PDF = 'guide-examen-statistique-inferentielle.pdf'
 const COURSE_PDFS = [
   { file: 'cours-probabilites-statistique-2026-2027.pdf', dl: 'Cours_Probabilites_Statistique_Moussaten_2026-2027.pdf', title: 'Probabilités & Statistique · Cours et exercices', sub: 'S. Moussaten · FSAC · 2026-2027 · 72 pages' },
   { file: 'cours-statistique-inferentielle-BD2C.pdf', dl: 'Cours_Statistique_Inferentielle_BD2C_Moussaten.pdf', title: 'Statistique inférentielle · Cours et exercices', sub: 'S. Moussaten · Master BD2C · 93 pages' },
@@ -241,7 +241,6 @@ export default function App() {
       <header className="header">
         <h1 className="title">Réviser Probas &amp; Stats en vidéo</h1>
         <p className="fact">{total} vidéos, dans l'ordre du cours<span className="mseen"> · {done.size} sur {total} vues</span></p>
-        <div className="fticks" aria-hidden="true">{VIDEOS.map((v) => <i key={v.id} className={done.has(v.id) ? 'f' : ''} />)}</div>
         <div className="pbar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Progression"><i style={{ width: `${pct}%` }} /></div>
         <p className="intro">
           Une playlist YouTube qui suit chapitre par chapitre le cours de Probabilités &amp; Statistique (Master BD2C M2). Toutes les vidéos sont en français ou en darija. Regarde-les dans l'ordre, du chapitre 1 au chapitre 4.
@@ -249,7 +248,30 @@ export default function App() {
       </header>
 
       <img className="photo" src={asset('illustration.jpg')} alt="Illustration : courbe en cloche, nuage de points avec droite de régression et trois dés" />
+
       <div className="caption">Illustration générée pour cette page.</div>
+
+      <section className="group">
+        <hgroup className="ghead">
+          <p className="glabel">Ressources PDF</p>
+          <h2 className="gheading">Cours du professeur</h2>
+        </hgroup>
+        <div className="pdfs">
+          {COURSE_PDFS.map((d) => (
+            <div className="pdfcard" key={d.file}>
+              <span className="pdf-ic" aria-hidden="true">PDF</span>
+              <span className="pdf-meta">
+                <span className="pdf-title">{d.title}</span>
+                <span className="pdf-sub">{d.sub}</span>
+              </span>
+              <span className="pdf-actions">
+                <a href={asset(d.file)} target="_blank" rel="noopener noreferrer">Ouvrir</a>
+                <a href={asset(d.file)} download={d.dl}>Télécharger</a>
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <aside className="bar">
         <span className="strong">Comment l'utiliser</span>
@@ -285,27 +307,6 @@ export default function App() {
         </section>
       ))}
 
-      <section className="group">
-        <hgroup className="ghead">
-          <p className="glabel">Ressources PDF</p>
-          <h2 className="gheading">Cours du professeur</h2>
-        </hgroup>
-        <div className="pdfs">
-          {COURSE_PDFS.map((d) => (
-            <div className="pdfcard" key={d.file}>
-              <span className="pdf-ic" aria-hidden="true">PDF</span>
-              <span className="pdf-meta">
-                <span className="pdf-title">{d.title}</span>
-                <span className="pdf-sub">{d.sub}</span>
-              </span>
-              <span className="pdf-actions">
-                <a href={asset(d.file)} target="_blank" rel="noopener noreferrer">Ouvrir</a>
-                <a href={asset(d.file)} download={d.dl}>Télécharger</a>
-              </span>
-            </div>
-          ))}
-        </div>
-      </section>
 
       <section className="group">
         <hgroup className="ghead">
@@ -313,18 +314,18 @@ export default function App() {
           <h2 className="gheading">Guide d'examen</h2>
         </hgroup>
         <p className="sub" style={{ margin: 0 }}>
-          Guide d'examen de Statistique inférentielle (BD2C), version 5.3, conçu par Class d'après le cours du professeur. Les vidéos couvrent le cours, mais pas les tables statistiques (loi normale, Student, khi-deux, Fisher). Vérifie si les tables sont fournies à l'examen, sinon imprime-les.
+          Guide d'examen de Statistique inférentielle (BD2C), conçu par Class d'après le cours du professeur. Les vidéos couvrent le cours, mais pas les tables statistiques (loi normale, Student, khi-deux, Fisher). Vérifie si les tables sont fournies à l'examen, sinon imprime-les.
         </p>
         <div className="pdfs">
           <div className="pdfcard">
             <span className="pdf-ic" aria-hidden="true">PDF</span>
             <span className="pdf-meta">
               <span className="pdf-title">Guide d'examen · Statistique inférentielle</span>
-              <span className="pdf-sub">par Class · d'après le cours · v5.3 · 48 pages</span>
+              <span className="pdf-sub">par Class · d'après le cours · 48 pages</span>
             </span>
             <span className="pdf-actions">
               <a href={asset(PDF)} target="_blank" rel="noopener noreferrer">Ouvrir</a>
-              <a href={asset(PDF)} download="Guide_Examen_Statistique_Inferentielle_BD2C_v5.3.pdf">Télécharger</a>
+              <a href={asset(PDF)} download="Guide_Examen_Statistique_Inferentielle_BD2C.pdf">Télécharger</a>
             </span>
           </div>
         </div>
