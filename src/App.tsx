@@ -79,6 +79,13 @@ export default function App() {
   const rzMove = (e: React.PointerEvent) => { const r = rz.current; if (!r) return; const w = Math.max(560, Math.min(maxW(), Math.round(r.w + (e.clientX - r.x) * 2))); pwRef.current = w; closeRef.current?.style.setProperty('--pw', w + 'px') }
   const rzUp = () => { if (rz.current) { rz.current = null; setPw(pwRef.current); try { localStorage.setItem('stats:pw', String(pwRef.current)) } catch { /* ignore */ } } }
   const rzReset = () => { pwRef.current = 880; setPw(880); try { localStorage.removeItem('stats:pw') } catch { /* ignore */ } }
+  const [showProg, setShowProg] = useState(false)
+  const sheetRef = useRef<HTMLDivElement | null>(null)
+  const pdRef = useRef<number | null>(null)
+  const pdDown = (e: React.PointerEvent) => { pdRef.current = e.clientY; (e.target as HTMLElement).setPointerCapture(e.pointerId) }
+  const pdMove = (e: React.PointerEvent) => { if (pdRef.current === null) return; const dy = Math.max(0, e.clientY - pdRef.current); sheetRef.current?.style.setProperty('transform', `translateY(${dy}px)`) }
+  const pdUp = (e: React.PointerEvent) => { if (pdRef.current === null) return; const dy = e.clientY - pdRef.current; pdRef.current = null; if (dy > 90) setShowProg(false); else sheetRef.current?.style.removeProperty('transform') }
+  const pdrag = { onPointerDown: pdDown, onPointerMove: pdMove, onPointerUp: pdUp, onPointerCancel: pdUp }
   const toggle = (id: string) => { setPop(id); setDone((p) => { const s = new Set(p); s.has(id) ? s.delete(id) : s.add(id); return s }) }
   const total = VIDEOS.length
   const pct = Math.round((done.size / total) * 100)
@@ -204,12 +211,19 @@ export default function App() {
     <>
     <div className={'topbar' + (scrolled ? ' scrolled' : '')} lang="fr">
       <div className="topbar-in">
-        <div className="brand">
+        <button type="button" className="brand" onClick={goTop} aria-label="Retour en haut de la page" title="Haut de page">
           <img src={asset(theme === 'dark' ? 'wordmark-dark.svg' : 'wordmark-light.svg')} alt="Inferential Statistics" />
-        </div>
+        </button>
         <div className="tprog" role="img" aria-label={`${done.size} sur ${total} vues`} title={`${done.size} sur ${total} vues`}>
           {VIDEOS.map((v) => <i key={v.id} className={done.has(v.id) ? 'f' : ''} />)}
         </div>
+        <button type="button" className="pring" onClick={() => setShowProg(true)} aria-label={`Progression : ${done.size} sur ${total} vues`} title="Progression">
+          <svg viewBox="0 0 28 28" aria-hidden="true">
+            <circle className="pring-bg" cx="14" cy="14" r="11" />
+            <circle className="pring-fg" cx="14" cy="14" r="11" style={{ strokeDashoffset: 69.12 * (1 - done.size / total) }} transform="rotate(-90 14 14)" />
+            <path className="pring-ck" d="m9.4 14.2 3.1 3.1 6.1-6.5" />
+          </svg>
+        </button>
         <button type="button" className="theme" onClick={flip} aria-label={theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'} title={theme === 'dark' ? 'Mode clair' : 'Mode sombre'}>
           {theme === 'dark' ? (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
@@ -222,7 +236,8 @@ export default function App() {
     <main className="card" lang="fr">
       <header className="header">
         <h1 className="title">Réviser Probas &amp; Stats en vidéo</h1>
-        <p className="fact">{total} vidéos, dans l'ordre du cours · {done.size} sur {total} vues</p>
+        <p className="fact">{total} vidéos, dans l'ordre du cours<span className="mseen"> · {done.size} sur {total} vues</span></p>
+        <div className="fticks" aria-hidden="true">{VIDEOS.map((v) => <i key={v.id} className={done.has(v.id) ? 'f' : ''} />)}</div>
         <div className="pbar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Progression"><i style={{ width: `${pct}%` }} /></div>
         <p className="intro">
           Une playlist YouTube qui suit chapitre par chapitre le cours de Probabilités &amp; Statistique (Master BD2C M2). Toutes les vidéos sont en français ou en darija. Regarde-les dans l'ordre, du chapitre 1 au chapitre 4.
@@ -268,17 +283,40 @@ export default function App() {
 
       <section className="group">
         <hgroup className="ghead">
-          <p className="glabel">Pour l'examen</p>
+          <p className="glabel">Ressources PDF</p>
           <h2 className="gheading">Guide d'examen</h2>
         </hgroup>
         <p className="sub" style={{ margin: 0 }}>
           Guide d'examen de Statistique inférentielle (BD2C), version 5.3. Les vidéos couvrent le cours, mais pas les tables statistiques (loi normale, Student, khi-deux, Fisher). Vérifie si les tables sont fournies à l'examen, sinon imprime-les.
         </p>
-        <div className="exam-links">
-          <a href={asset(PDF)} target="_blank" rel="noopener noreferrer">Ouvrir le guide (PDF)</a>
-          <a href={asset(PDF)} download="Guide_Examen_Statistique_Inferentielle_BD2C_v5.3.pdf">Télécharger</a>
+        <div className="pdfs">
+          <a className="pdfcard" href={asset(PDF)} target="_blank" rel="noopener noreferrer">
+            <span className="pdf-ic" aria-hidden="true">PDF</span>
+            <span className="pdf-meta">
+              <span className="pdf-title">Guide d'examen · Statistique inférentielle</span>
+              <span className="pdf-sub">BD2C · version 5.3 · 48 pages</span>
+            </span>
+            <span className="pdf-act">Ouvrir</span>
+          </a>
+          <a className="pdf-dl" href={asset(PDF)} download="Guide_Examen_Statistique_Inferentielle_BD2C_v5.3.pdf">Télécharger le guide</a>
         </div>
       </section>
+
+      {showProg && (
+        <div className="pscrim" onClick={() => setShowProg(false)}>
+          <div className="psheet" ref={sheetRef} role="dialog" aria-modal="true" aria-label="Progression" onClick={(e) => e.stopPropagation()}>
+            <div className="pgrab" {...pdrag} aria-hidden="true"><i /></div>
+            <div className="psheet-head" {...pdrag}>
+              <h2>Progression</h2>
+              <button type="button" className="pclose" onClick={() => setShowProg(false)} aria-label="Fermer" title="Fermer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+              </button>
+            </div>
+            <p className="pbig">{done.size} sur {total} vues</p>
+            <div className="pticks">{VIDEOS.map((v) => <i key={v.id} className={done.has(v.id) ? 'f' : ''} />)}</div>
+          </div>
+        </div>
+      )}
 
       <button type="button" className={'totop' + (showTop && !cur ? ' show' : '')} onClick={goTop} aria-label="Remonter en haut de la page" title="Haut de page" tabIndex={showTop && !cur ? 0 : -1}>
         <svg className="ttkey" viewBox="0 0 24 25.8" aria-hidden="true">
