@@ -156,18 +156,15 @@ export default function App() {
       f.title = 'Vidéo'
       return f
     }
-    const fallback = () => {
-      host.innerHTML = ''
-      host.appendChild(mkFrame(false))
-    }
     readyRef.current = false
     setVidErr(false)
-    const slow = window.setTimeout(() => { if (!dead && !readyRef.current) fallback() }, 8000)
-    const make = () => {
-      if (dead) return
-      host.innerHTML = ''
-      const f = mkFrame(true)
-      host.appendChild(f)
+    // Start the video at once; attach the IFrame API in parallel so a slow
+    // api script never delays the first frame.
+    host.innerHTML = ''
+    const f = mkFrame(true)
+    host.appendChild(f)
+    const attach = () => {
+      if (dead || ytRef.current) return
       ytRef.current = new w.YT.Player(f, {
         events: {
           onReady: (e: any) => {
@@ -179,19 +176,18 @@ export default function App() {
         },
       })
     }
-    if (w.YT && w.YT.Player) make()
+    if (w.YT && w.YT.Player) attach()
     else {
       const prevCb = w.onYouTubeIframeAPIReady
-      w.onYouTubeIframeAPIReady = () => { prevCb?.(); make() }
+      w.onYouTubeIframeAPIReady = () => { prevCb?.(); attach() }
       if (!document.getElementById('yt-api')) {
         const sc = document.createElement('script')
         sc.id = 'yt-api'
         sc.src = 'https://www.youtube.com/iframe_api'
-        sc.onerror = fallback
         document.head.appendChild(sc)
       }
     }
-    return () => { dead = true; window.clearTimeout(slow); try { ytRef.current?.destroy?.() } catch { /* ignore */ } ytRef.current = null; host.innerHTML = '' }
+    return () => { dead = true; try { ytRef.current?.destroy?.() } catch { /* ignore */ } ytRef.current = null; host.innerHTML = '' }
   }, [open])
   useEffect(() => {
     if (watch === null) return
