@@ -27,6 +27,13 @@ const Tick = () => (
 export default function App() {
   const init = useMemo(load, [])
   const [done, setDone] = useState<Set<number>>(new Set(init))
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'))
+  const flip = () => {
+    const t = theme === 'dark' ? 'light' : 'dark'
+    setTheme(t)
+    document.documentElement.dataset.theme = t
+    try { localStorage.setItem('stats:theme', t) } catch {}
+  }
   const [watch, setWatch] = useState<number | null>(null)
   const ytHost = useRef<HTMLDivElement>(null)
   const ytRef = useRef<any>(null)
@@ -121,17 +128,28 @@ export default function App() {
   }, [watch])
 
   return (
+    <>
+    <div className="topbar" lang="fr">
+      <div className="topbar-in">
+        <div className="brand">
+          <img src={asset(theme === 'dark' ? 'wordmark-dark.svg' : 'wordmark-light.svg')} alt="Inferential Statistics" />
+        </div>
+        <button type="button" className="theme" onClick={flip} aria-label={theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'} title={theme === 'dark' ? 'Mode clair' : 'Mode sombre'}>
+          {theme === 'dark' ? (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+          ) : (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          )}
+        </button>
+      </div>
+    </div>
     <main className="card" lang="fr">
       <header className="header">
-        <picture className="brand">
-          <source media="(prefers-color-scheme: dark)" srcSet={asset('wordmark-dark.svg')} />
-          <img src={asset('wordmark-light.svg')} alt="Inferential Statistics" />
-        </picture>
         <h1 className="title">Réviser Probas &amp; Stats en vidéo</h1>
         <p className="fact">38 vidéos, dans l'ordre du cours · {done.size} sur {total} vues</p>
         <div className="pbar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Progression"><i style={{ width: `${pct}%` }} /></div>
         <p className="intro">
-          Une playlist YouTube qui suit chapitre par chapitre le cours de Probabilités &amp; Statistique (Faculté des Sciences Aïn-Chock, BD2C). Toutes les vidéos sont en français ou en darija. Regarde-les dans l'ordre, du chapitre 1 au chapitre 4.
+          Une playlist YouTube qui suit chapitre par chapitre le cours de Probabilités &amp; Statistique (Master BD2C M2). Toutes les vidéos sont en français ou en darija. Regarde-les dans l'ordre, du chapitre 1 au chapitre 4.
         </p>
       </header>
 
@@ -193,6 +211,7 @@ export default function App() {
               <span className="pcount">Vidéo {cur.n} sur {total}</span>
               <button type="button" className="x" aria-label="Fermer la vidéo" title="Fermer (Échap)" onClick={() => setWatch(null)}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></svg>
+                <span className="xt">Fermer</span>
               </button>
             </div>
             <div className="frame" ref={ytHost} />
@@ -211,5 +230,6 @@ export default function App() {
         </div>
       )}
     </main>
+    </>
   )
 }
