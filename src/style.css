@@ -1,11 +1,11 @@
 :root{
   --ink:#4d3533; --ink-2:rgba(77,53,51,.7); --ink-3:rgba(77,53,51,.5); --ink-4:rgba(77,53,51,.2);
-  --hair:rgba(77,53,51,.1); --page:#fdfcfb; --raised:#f6f2ef; --accent:#4A82CC; --accent-ink:#3b68a3; --on-accent:#fff;
+  --hair:rgba(77,53,51,.1); --page:#fdfcfb; --raised:#f6f2ef; --accent:#B4532F; --accent-ink:#8f3f22; --on-accent:#fff;
   --display:"Newsreader Variable",Georgia,serif; --text:"Hanken Grotesk Variable",-apple-system,"Helvetica Neue",Arial,sans-serif;
 }
 @media (prefers-color-scheme:dark){
   :root{--ink:#f1ebe8; --ink-2:rgba(241,235,232,.7); --ink-3:rgba(241,235,232,.5); --ink-4:rgba(241,235,232,.22);
-    --hair:rgba(241,235,232,.12); --page:#1a1716; --raised:#242120; --accent:#95BAE8; --accent-ink:#95BAE8; --on-accent:#14110f}
+    --hair:rgba(241,235,232,.12); --page:#1a1716; --raised:#242120; --accent:#E0A084; --accent-ink:#E0A084; --on-accent:#14110f}
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--page);color:var(--ink)}
