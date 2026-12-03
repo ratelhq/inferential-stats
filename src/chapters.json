@@ -54,6 +54,14 @@
    },
    {
     "n": 7,
+    "id": "NYWnaKs3iu0",
+    "title": "Théorème de Bayes",
+    "channel": "Thierry Ancelle",
+    "lang": "Français",
+    "topic": "1.4.4 Formule de Bayes"
+   },
+   {
+    "n": 8,
     "id": "JP1QKbDUCUc",
     "title": "Probabilités S2, chap. 2 : calcul des probabilités",
     "channel": "LangAdvance (faculté, Maroc)",
@@ -61,7 +69,7 @@
     "topic": "1.4 Niveau licence"
    },
    {
-    "n": 8,
+    "n": 9,
     "id": "0F7P75zXIVE",
     "title": "Les variables aléatoires à une seule dimension, partie 1",
     "channel": "LangAdvance (faculté, Maroc)",
@@ -69,7 +77,7 @@
     "topic": "1.5.1 VA discrètes"
    },
    {
-    "n": 9,
+    "n": 10,
     "id": "67CihQ5qRGQ",
     "title": "Les variables aléatoires à une seule dimension, partie 2",
     "channel": "LangAdvance (faculté, Maroc)",
@@ -77,7 +85,7 @@
     "topic": "1.5.1 Espérance et variance"
    },
    {
-    "n": 10,
+    "n": 11,
     "id": "zktT6VbQ74w",
     "title": "TD 5 : les lois de probabilités d'une VA discrète",
     "channel": "LangAdvance (faculté, Maroc)",
@@ -85,7 +93,7 @@
     "topic": "Bernoulli, binomiale, géométrique, Poisson"
    },
    {
-    "n": 11,
+    "n": 12,
     "id": "xMmfPUoBTtM",
     "title": "Le cours : loi binomiale",
     "channel": "Yvan Monka",
@@ -93,7 +101,7 @@
     "topic": "Loi binomiale"
    },
    {
-    "n": 12,
+    "n": 13,
     "id": "1gMq2TJwSh0",
     "title": "Exercice : calculer une probabilité avec une loi binomiale",
     "channel": "Yvan Monka",
@@ -101,7 +109,39 @@
     "topic": "Loi binomiale, entraînement"
    },
    {
-    "n": 13,
+    "n": 14,
+    "id": "hg7V5cj2QYE",
+    "title": "Calculer une probabilité pour une loi géométrique",
+    "channel": "Yvan Monka",
+    "lang": "Français",
+    "topic": "Loi géométrique"
+   },
+   {
+    "n": 15,
+    "id": "yXkKR-SvXA8",
+    "title": "Loi de Poisson",
+    "channel": "Youness Quaram",
+    "lang": "Français",
+    "topic": "Loi de Poisson"
+   },
+   {
+    "n": 16,
+    "id": "dic4qpPe9lE",
+    "title": "Probabilité continue : densité de probabilité (cours)",
+    "channel": "jaicompris Maths",
+    "lang": "Français",
+    "topic": "1.5.2 Densité de probabilité"
+   },
+   {
+    "n": 17,
+    "id": "jmssx1ypZjg",
+    "title": "Loi uniforme continue",
+    "channel": "Mathéma-TIC",
+    "lang": "Français",
+    "topic": "1.5.2 Loi uniforme"
+   },
+   {
+    "n": 18,
     "id": "TPYwJGf_vZg",
     "title": "TD 6 : les lois d'une VA continue (la loi normale)",
     "channel": "LangAdvance (faculté, Maroc)",
@@ -109,7 +149,7 @@
     "topic": "1.5.2 Loi normale"
    },
    {
-    "n": 14,
+    "n": 19,
     "id": "obbgLyTmgsY",
     "title": "Utiliser la loi normale",
     "channel": "Yvan Monka",
@@ -117,7 +157,15 @@
     "topic": "1.5.2 Loi normale, table"
    },
    {
-    "n": 15,
+    "n": 20,
+    "id": "-juBkfdb7qk",
+    "title": "Lois de probabilités : loi normale 1 (TD)",
+    "channel": "Jeff et des Maths",
+    "lang": "Français",
+    "topic": "1.5.2 Loi normale, exercices"
+   },
+   {
+    "n": 21,
     "id": "4mIUw7b324Y",
     "title": "TD 7 : approximation des lois de probabilités",
     "channel": "LangAdvance (faculté, Maroc)",
@@ -132,7 +180,7 @@
   "desc": "Sections 2.2 à 2.4 : univariée, calculatrice Casio, bivariée, corrélation et régression.",
   "videos": [
    {
-    "n": 16,
+    "n": 22,
     "id": "T0sZmZ75qG8",
     "title": "Statistiques descriptives S1 : les bases",
     "channel": "LangAdvance (faculté, Maroc)",
@@ -140,7 +188,7 @@
     "topic": "2.2.1 Vocabulaire"
    },
    {
-    "n": 17,
+    "n": 23,
     "id": "2aphaT3zbk8",
     "title": "Statistique descriptive S1 : caractéristiques de tendance centrale",
     "channel": "LangAdvance (faculté, Maroc)",
@@ -148,7 +196,7 @@
     "topic": "2.2.2 Moyenne, médiane, mode"
    },
    {
-    "n": 18,
+    "n": 24,
     "id": "8P0f6d0mx2M",
     "title": "Tuto Casio : calculer les indicateurs statistiques",
     "channel": "MathLP73",
@@ -156,7 +204,7 @@
     "topic": "2.2.4 Calculatrice, série à une variable"
    },
    {
-    "n": 19,
+    "n": 25,
     "id": "CCxayNWjAjc",
     "title": "Prise en main de la Casio fx-92 Collège",
     "channel": "CASIO Education France",
@@ -164,7 +212,7 @@
     "topic": "2.2.4 Le modèle du cours"
    },
    {
-    "n": 20,
+    "n": 26,
     "id": "J0rLwkU0b6Y",
     "title": "Statistique descriptive S1 : analyse bivariée",
     "channel": "LangAdvance (faculté, Maroc)",
@@ -172,7 +220,7 @@
     "topic": "2.3 Contingence, covariance"
    },
    {
-    "n": 21,
+    "n": 27,
     "id": "FxREenh3fgE",
     "title": "Calculer un coefficient de corrélation",
     "channel": "Yvan Monka",
@@ -180,7 +228,7 @@
     "topic": "2.3.3 Corrélation"
    },
    {
-    "n": 22,
+    "n": 28,
     "id": "34pLkrfq1qc",
     "title": "Méthode des moindres carrés",
     "channel": "Les Bons Profs",
@@ -188,7 +236,7 @@
     "topic": "2.3.3 Droite de régression"
    },
    {
-    "n": 23,
+    "n": 29,
     "id": "1R6CiXwEOKs",
     "title": "Statistique descriptive S1 : exercices corrigés",
     "channel": "LangAdvance (faculté, Maroc)",
@@ -203,7 +251,7 @@
   "desc": "Sections 3.1 et 3.2 : distributions d'échantillonnage, estimation ponctuelle, intervalles de confiance.",
   "videos": [
    {
-    "n": 24,
+    "n": 30,
     "id": "7XtpTEW7AP8",
     "title": "TD 1 : lois de probabilités et théorie de l'échantillonnage",
     "channel": "LangAdvance (faculté, Maroc)",
@@ -211,7 +259,15 @@
     "topic": "3.1 Échantillonnage"
    },
    {
-    "n": 25,
+    "n": 31,
+    "id": "C7eSpaHLxH0",
+    "title": "Estimateurs et estimation statistique",
+    "channel": "univers data",
+    "lang": "Français",
+    "topic": "3.2.1 Estimateur et estimation"
+   },
+   {
+    "n": 32,
     "id": "lumk-ZyfXyE",
     "title": "TD 2 : théorie de l'estimation",
     "channel": "LangAdvance (faculté, Maroc)",
@@ -219,7 +275,7 @@
     "topic": "3.2.1 Estimation ponctuelle"
    },
    {
-    "n": 26,
+    "n": 33,
     "id": "1_c3DIqRpIs",
     "title": "TD 2 : théorie de l'estimation, partie 2",
     "channel": "LangAdvance (faculté, Maroc)",
@@ -227,7 +283,7 @@
     "topic": "3.2.2 Intervalles de confiance"
    },
    {
-    "n": 27,
+    "n": 34,
     "id": "DgRgIJrd7UQ",
     "title": "Intervalle de confiance : estimer une proportion",
     "channel": "jaicompris Maths",
@@ -242,7 +298,7 @@
   "desc": "Sections 4.1 à 4.5 : conformité, khi-deux, comparaisons de proportions, variances et moyennes, Shapiro-Wilk.",
   "videos": [
    {
-    "n": 28,
+    "n": 35,
     "id": "qWxJkq7QFWY",
     "title": "Principes des tests statistiques",
     "channel": "Thierry Ancelle",
@@ -250,7 +306,7 @@
     "topic": "4.1 Introduction"
    },
    {
-    "n": 29,
+    "n": 36,
     "id": "YJonxf9r5iQ",
     "title": "TD 3 : tests de signification",
     "channel": "LangAdvance, Pr. Rachida El Yamani",
@@ -258,7 +314,7 @@
     "topic": "4.2 Tests de conformité"
    },
    {
-    "n": 30,
+    "n": 37,
     "id": "7dH9y2hNWIY",
     "title": "TD 3 : tests de signification, partie 2",
     "channel": "LangAdvance (faculté, Maroc)",
@@ -266,7 +322,7 @@
     "topic": "4.2 Conformité, suite"
    },
    {
-    "n": 31,
+    "n": 38,
     "id": "oeyU5Ui5lQw",
     "title": "TD 3 : tests de signification, partie 3",
     "channel": "LangAdvance (faculté, Maroc)",
@@ -274,7 +330,7 @@
     "topic": "4.2.3 Variance"
    },
    {
-    "n": 32,
+    "n": 39,
     "id": "f7gfCutYXbU",
     "title": "Test t de Student et test de moyenne Z",
     "channel": "KhanAcademyFrancophone",
@@ -282,7 +338,7 @@
     "topic": "4.2.2 Test de la moyenne"
    },
    {
-    "n": 33,
+    "n": 40,
     "id": "-Xn1nmHjnHU",
     "title": "Test du Chi 2, test d'hypothèse",
     "channel": "univers data",
@@ -290,7 +346,7 @@
     "topic": "4.3 Indépendance du khi-deux"
    },
    {
-    "n": 34,
+    "n": 41,
     "id": "cVpo6yuesuw",
     "title": "Test du khi deux (test d'adéquation)",
     "channel": "KhanAcademyFrancophone",
@@ -298,7 +354,7 @@
     "topic": "4.3 Complément"
    },
    {
-    "n": 35,
+    "n": 42,
     "id": "UOcPyVSiEpk",
     "title": "TD 4 : test de comparaison",
     "channel": "LangAdvance, Pr. Rachida El Yamani",
@@ -306,7 +362,7 @@
     "topic": "4.4 Deux proportions, variances, moyennes"
    },
    {
-    "n": 36,
+    "n": 43,
     "id": "reo8fj8bwzM",
     "title": "TD 4 : test de comparaison (2022-2023)",
     "channel": "LangAdvance, Pr. Rachida El Yamani",
@@ -314,7 +370,7 @@
     "topic": "4.4 Fisher et Student, entraînement"
    },
    {
-    "n": 37,
+    "n": 44,
     "id": "6rTUKQf3nrY",
     "title": "Le test de Shapiro-Wilk en 2 minutes",
     "channel": "univers data",
@@ -322,7 +378,7 @@
     "topic": "4.5 Test de normalité"
    },
    {
-    "n": 38,
+    "n": 45,
     "id": "6ATLYI2X_78",
     "title": "Statistique inférentielle : solution des TD, série 1",
     "channel": "LangAdvance, Pr. Rachid Smouni",

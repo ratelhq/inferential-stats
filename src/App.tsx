@@ -6,16 +6,21 @@ type Chapter = { n: number; title: string; desc: string; videos: Video[] }
 const CH = chapters as Chapter[]
 const VIDEOS: Video[] = CH.flatMap((c) => c.videos)
 const PDF = 'guide-examen-v5.3.pdf'
-const KEY = 'stats:v2'
+const KEY = 'stats:v3'
+const OLD_KEY = 'stats:v2'
+const LEGACY = ["razAek6dRlc", "_ip2dV_BUTM", "ZQ4F7LfSCWg", "GysL1Qpp1ZA", "SWmkdKxXf_I", "Pc5kJBkPDbo", "JP1QKbDUCUc", "0F7P75zXIVE", "67CihQ5qRGQ", "zktT6VbQ74w", "xMmfPUoBTtM", "1gMq2TJwSh0", "TPYwJGf_vZg", "obbgLyTmgsY", "4mIUw7b324Y", "T0sZmZ75qG8", "2aphaT3zbk8", "8P0f6d0mx2M", "CCxayNWjAjc", "J0rLwkU0b6Y", "FxREenh3fgE", "34pLkrfq1qc", "1R6CiXwEOKs", "7XtpTEW7AP8", "lumk-ZyfXyE", "1_c3DIqRpIs", "DgRgIJrd7UQ", "qWxJkq7QFWY", "YJonxf9r5iQ", "7dH9y2hNWIY", "oeyU5Ui5lQw", "f7gfCutYXbU", "-Xn1nmHjnHU", "cVpo6yuesuw", "UOcPyVSiEpk", "reo8fj8bwzM", "6rTUKQf3nrY", "6ATLYI2X_78"]
 const asset = (p: string) => import.meta.env.BASE_URL + p
 
-const load = (): number[] => {
+const load = (): string[] => {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || '')
-    return Array.isArray(s) ? s : []
-  } catch {
-    return []
-  }
+    if (Array.isArray(s)) return s.filter((x) => typeof x === 'string')
+  } catch { /* fall through */ }
+  try {
+    const o = JSON.parse(localStorage.getItem(OLD_KEY) || '')
+    if (Array.isArray(o)) return o.map((n) => LEGACY[Number(n) - 1]).filter(Boolean)
+  } catch { /* ignore */ }
+  return []
 }
 
 const Tick = () => (
@@ -26,7 +31,7 @@ const Tick = () => (
 
 export default function App() {
   const init = useMemo(load, [])
-  const [done, setDone] = useState<Set<number>>(new Set(init))
+  const [done, setDone] = useState<Set<string>>(new Set(init))
   const [theme, setTheme] = useState<'light' | 'dark'>(() => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'))
   const flip = () => {
     const t = theme === 'dark' ? 'light' : 'dark'
@@ -34,7 +39,7 @@ export default function App() {
     document.documentElement.dataset.theme = t
     try { localStorage.setItem('stats:theme', t) } catch {}
   }
-  const [watch, setWatch] = useState<number | null>(null)
+  const [watch, setWatch] = useState<string | null>(null)
   const ytHost = useRef<HTMLDivElement>(null)
   const ytRef = useRef<any>(null)
   const ytVid = useRef('')
@@ -42,17 +47,17 @@ export default function App() {
   const closeRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => { localStorage.setItem(KEY, JSON.stringify([...done])) }, [done])
-  const toggle = (n: number) => setDone((p) => { const s = new Set(p); s.has(n) ? s.delete(n) : s.add(n); return s })
+  const toggle = (id: string) => setDone((p) => { const s = new Set(p); s.has(id) ? s.delete(id) : s.add(id); return s })
   const total = VIDEOS.length
   const pct = Math.round((done.size / total) * 100)
 
-  const idx = watch !== null ? VIDEOS.findIndex((v) => v.n === watch) : -1
+  const idx = watch !== null ? VIDEOS.findIndex((v) => v.id === watch) : -1
   const cur = idx >= 0 ? VIDEOS[idx] : null
   const prev = idx > 0 ? VIDEOS[idx - 1] : null
   const next = idx >= 0 && idx < total - 1 ? VIDEOS[idx + 1] : null
   nextRef.current = () => {
     if (watch !== null) setDone((d) => (d.has(watch) ? d : new Set(d).add(watch)))
-    if (next) setWatch(next.n)
+    if (next) setWatch(next.id)
   }
 
   useEffect(() => {
@@ -101,7 +106,7 @@ export default function App() {
   useEffect(() => {
     if (!open || !ytHost.current) return
     const host = ytHost.current
-    const start = VIDEOS.find((v) => v.n === watch)?.id || ''
+    const start = watch || ''
     ytVid.current = start
     let dead = false
     const w = window as any
@@ -148,7 +153,7 @@ export default function App() {
   }, [open])
   useEffect(() => {
     if (watch === null) return
-    const id = VIDEOS.find((v) => v.n === watch)?.id || ''
+    const id = watch || ''
     if (id && id !== ytVid.current) {
       ytVid.current = id
       if (ytRef.current?.loadVideoById) ytRef.current.loadVideoById(id)
@@ -175,7 +180,7 @@ export default function App() {
     <main className="card" lang="fr">
       <header className="header">
         <h1 className="title">Réviser Probas &amp; Stats en vidéo</h1>
-        <p className="fact">38 vidéos, dans l'ordre du cours · {done.size} sur {total} vues</p>
+        <p className="fact">{total} vidéos, dans l'ordre du cours · {done.size} sur {total} vues</p>
         <div className="pbar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Progression"><i style={{ width: `${pct}%` }} /></div>
         <p className="intro">
           Une playlist YouTube qui suit chapitre par chapitre le cours de Probabilités &amp; Statistique (Master BD2C M2). Toutes les vidéos sont en français ou en darija. Regarde-les dans l'ordre, du chapitre 1 au chapitre 4.
@@ -201,15 +206,15 @@ export default function App() {
           <p className="sub">{c.desc}</p>
           <div className="list">
             {c.videos.map((v) => {
-              const d = done.has(v.n)
+              const d = done.has(v.id)
               return (
                 <div className={'row' + (d ? ' done' : '')} key={v.n}>
                   <span className="num">{v.n}</span>
                   <div className="body">
-                    <button type="button" className="link" onClick={() => setWatch(v.n)}>{v.title}</button>
+                    <button type="button" className="link" onClick={() => setWatch(v.id)}>{v.title}</button>
                     <div className="meta">{v.channel} · {v.lang} · {v.topic}</div>
                   </div>
-                  <button type="button" className={'chk' + (d ? ' on' : '')} aria-pressed={d} aria-label={d ? `Marquer la vidéo ${v.n} comme non vue` : `Marquer la vidéo ${v.n} comme vue`} title={d ? 'Vue' : 'Marquer comme vue'} onClick={() => toggle(v.n)}>
+                  <button type="button" className={'chk' + (d ? ' on' : '')} aria-pressed={d} aria-label={d ? `Marquer la vidéo ${v.n} comme non vue` : `Marquer la vidéo ${v.n} comme vue`} title={d ? 'Vue' : 'Marquer comme vue'} onClick={() => toggle(v.id)}>
                     <Tick />
                   </button>
                 </div>
@@ -250,10 +255,10 @@ export default function App() {
               <div><b>{cur.title}</b><small>{cur.channel} · {cur.lang}</small></div>
             </div>
             <div className="pacts">
-              <button type="button" className="btn" disabled={!prev} onClick={() => prev && setWatch(prev.n)}>Précédente</button>
-              <button type="button" className="btn" disabled={!next} onClick={() => next && setWatch(next.n)}>Suivante</button>
-              <button type="button" className={'btn' + (done.has(cur.n) ? ' on' : '')} aria-pressed={done.has(cur.n)} onClick={() => toggle(cur.n)}>
-                <Tick />{done.has(cur.n) ? 'Vue' : 'Marquer comme vue'}
+              <button type="button" className="btn" disabled={!prev} onClick={() => prev && setWatch(prev.id)}>Précédente</button>
+              <button type="button" className="btn" disabled={!next} onClick={() => next && setWatch(next.id)}>Suivante</button>
+              <button type="button" className={'btn' + (done.has(cur.id) ? ' on' : '')} aria-pressed={done.has(cur.id)} onClick={() => toggle(cur.id)}>
+                <Tick />{done.has(cur.id) ? 'Vue' : 'Marquer comme vue'}
               </button>
             </div>
           </div>
