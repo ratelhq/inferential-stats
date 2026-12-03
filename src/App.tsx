@@ -1,0 +1,215 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import chapters from './chapters.json'
+
+type Video = { n: number; id: string; title: string; channel: string; lang: string; topic: string }
+type Chapter = { n: number; title: string; desc: string; videos: Video[] }
+const CH = chapters as Chapter[]
+const VIDEOS: Video[] = CH.flatMap((c) => c.videos)
+const PDF = 'guide-examen-v5.3.pdf'
+const KEY = 'stats:v2'
+const asset = (p: string) => import.meta.env.BASE_URL + p
+
+const load = (): number[] => {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || '')
+    return Array.isArray(s) ? s : []
+  } catch {
+    return []
+  }
+}
+
+const Tick = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="m5 12.5 4.5 4.5L19 7.5" />
+  </svg>
+)
+
+export default function App() {
+  const init = useMemo(load, [])
+  const [done, setDone] = useState<Set<number>>(new Set(init))
+  const [watch, setWatch] = useState<number | null>(null)
+  const ytHost = useRef<HTMLDivElement>(null)
+  const ytRef = useRef<any>(null)
+  const ytVid = useRef('')
+  const nextRef = useRef<() => void>(() => {})
+  const closeRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => { localStorage.setItem(KEY, JSON.stringify([...done])) }, [done])
+  const toggle = (n: number) => setDone((p) => { const s = new Set(p); s.has(n) ? s.delete(n) : s.add(n); return s })
+  const total = VIDEOS.length
+  const pct = Math.round((done.size / total) * 100)
+
+  const idx = watch !== null ? VIDEOS.findIndex((v) => v.n === watch) : -1
+  const cur = idx >= 0 ? VIDEOS[idx] : null
+  const prev = idx > 0 ? VIDEOS[idx - 1] : null
+  const next = idx >= 0 && idx < total - 1 ? VIDEOS[idx + 1] : null
+  nextRef.current = () => {
+    if (watch !== null) setDone((d) => (d.has(watch) ? d : new Set(d).add(watch)))
+    if (next) setWatch(next.n)
+  }
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setWatch(null) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  const open = watch !== null
+  useEffect(() => {
+    if (!open) return
+    const prevFocus = document.activeElement as HTMLElement | null
+    const id = requestAnimationFrame(() => closeRef.current?.focus())
+    document.documentElement.style.overflow = 'hidden'
+    return () => { cancelAnimationFrame(id); document.documentElement.style.overflow = ''; prevFocus?.focus?.() }
+  }, [open])
+  useEffect(() => {
+    if (!open || !ytHost.current) return
+    const host = ytHost.current
+    const start = VIDEOS.find((v) => v.n === watch)?.id || ''
+    ytVid.current = start
+    let dead = false
+    const w = window as any
+    const fallback = () => {
+      host.innerHTML = ''
+      const f = document.createElement('iframe')
+      f.src = `https://www.youtube-nocookie.com/embed/${ytVid.current}?autoplay=1&rel=0&modestbranding=1&playsinline=1`
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
+      f.allowFullscreen = true
+      f.title = 'Vidéo'
+      host.appendChild(f)
+    }
+    const make = () => {
+      if (dead) return
+      const el = document.createElement('div')
+      host.innerHTML = ''
+      host.appendChild(el)
+      ytRef.current = new w.YT.Player(el, {
+        host: 'https://www.youtube-nocookie.com',
+        videoId: start,
+        playerVars: { autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1, fs: 1 },
+        events: {
+          onReady: (e: any) => {
+            const f = e.target.getIframe?.() as HTMLIFrameElement | undefined
+            if (f) { f.allowFullscreen = true; f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen'); f.setAttribute('allowfullscreen', '') }
+          },
+          onStateChange: (e: any) => { if (e.data === 0) nextRef.current() },
+        },
+      })
+    }
+    if (w.YT && w.YT.Player) make()
+    else {
+      const prevCb = w.onYouTubeIframeAPIReady
+      w.onYouTubeIframeAPIReady = () => { prevCb?.(); make() }
+      if (!document.getElementById('yt-api')) {
+        const sc = document.createElement('script')
+        sc.id = 'yt-api'
+        sc.src = 'https://www.youtube.com/iframe_api'
+        sc.onerror = fallback
+        document.head.appendChild(sc)
+      }
+    }
+    return () => { dead = true; try { ytRef.current?.destroy?.() } catch { /* ignore */ } ytRef.current = null; host.innerHTML = '' }
+  }, [open])
+  useEffect(() => {
+    if (watch === null) return
+    const id = VIDEOS.find((v) => v.n === watch)?.id || ''
+    if (id && id !== ytVid.current) {
+      ytVid.current = id
+      if (ytRef.current?.loadVideoById) ytRef.current.loadVideoById(id)
+      else { const f = ytHost.current?.querySelector('iframe'); if (f) f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1` }
+    }
+  }, [watch])
+
+  return (
+    <main className="card" lang="fr">
+      <header className="header">
+        <picture className="brand">
+          <source media="(prefers-color-scheme: dark)" srcSet={asset('wordmark-dark.svg')} />
+          <img src={asset('wordmark-light.svg')} alt="Inferential Statistics" />
+        </picture>
+        <h1 className="title">Réviser Probas &amp; Stats en vidéo</h1>
+        <p className="fact">38 vidéos, dans l'ordre du cours · {done.size} sur {total} vues</p>
+        <div className="pbar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Progression"><i style={{ width: `${pct}%` }} /></div>
+        <p className="intro">
+          Une playlist YouTube qui suit chapitre par chapitre le cours de Probabilités &amp; Statistique (Faculté des Sciences Aïn-Chock, BD2C). Toutes les vidéos sont en français ou en darija. Regarde-les dans l'ordre, du chapitre 1 au chapitre 4.
+        </p>
+      </header>
+
+      <img className="photo" src={asset('illustration.jpg')} alt="Illustration : courbe en cloche, nuage de points avec droite de régression et trois dés" />
+      <div className="caption">Illustration générée pour cette page.</div>
+
+      <aside className="bar">
+        <span className="strong">Comment l'utiliser</span>
+        <span>
+          Les numéros suivent l'ordre du cours. Pour chaque vidéo : la chaîne, la langue et la section du cours qu'elle couvre. Clique sur le titre pour la regarder ici, puis coche-la quand elle est vue. Les TD de faculté marocaine (LangAdvance) sont au niveau licence, les vidéos de lycée (Yvan Monka, Les Bons Profs) reprennent les bases.
+        </span>
+      </aside>
+
+      {CH.map((c) => (
+        <section className="group" key={c.n}>
+          <hgroup className="ghead">
+            <p className="glabel">Chapitre {c.n} du cours</p>
+            <h2 className="gheading">{c.title}</h2>
+          </hgroup>
+          <p className="sub">{c.desc}</p>
+          <div className="list">
+            {c.videos.map((v) => {
+              const d = done.has(v.n)
+              return (
+                <div className={'row' + (d ? ' done' : '')} key={v.n}>
+                  <span className="num">{v.n}</span>
+                  <div className="body">
+                    <button type="button" className="link" onClick={() => setWatch(v.n)}>{v.title}</button>
+                    <div className="meta">{v.channel} · {v.lang} · {v.topic}</div>
+                  </div>
+                  <button type="button" className={'chk' + (d ? ' on' : '')} aria-pressed={d} aria-label={d ? `Marquer la vidéo ${v.n} comme non vue` : `Marquer la vidéo ${v.n} comme vue`} title={d ? 'Vue' : 'Marquer comme vue'} onClick={() => toggle(v.n)}>
+                    <Tick />
+                  </button>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+      ))}
+
+      <section className="group">
+        <hgroup className="ghead">
+          <p className="glabel">Pour l'examen</p>
+          <h2 className="gheading">Guide d'examen</h2>
+        </hgroup>
+        <p className="sub" style={{ margin: 0 }}>
+          Guide d'examen de Statistique inférentielle (BD2C), version 5.3. Les vidéos couvrent le cours, mais pas les tables statistiques (loi normale, Student, khi-deux, Fisher). Vérifie si les tables sont fournies à l'examen, sinon imprime-les.
+        </p>
+        <div className="exam-links">
+          <a href={asset(PDF)} target="_blank" rel="noopener noreferrer">Ouvrir le guide (PDF)</a>
+          <a href={asset(PDF)} download="Guide_Examen_Statistique_Inferentielle_BD2C_v5.3.pdf">Télécharger</a>
+        </div>
+      </section>
+
+      {cur && (
+        <div className="scrim" onClick={() => setWatch(null)}>
+          <div className="player" ref={closeRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={cur.title} onClick={(e) => e.stopPropagation()}>
+            <div className="ptop">
+              <span className="pcount">Vidéo {cur.n} sur {total}</span>
+              <button type="button" className="x" aria-label="Fermer la vidéo" title="Fermer (Échap)" onClick={() => setWatch(null)}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></svg>
+              </button>
+            </div>
+            <div className="frame" ref={ytHost} />
+            <div className="ptitle">
+              <span className="num">{cur.n}</span>
+              <div><b>{cur.title}</b><small>{cur.channel} · {cur.lang}</small></div>
+            </div>
+            <div className="pacts">
+              <button type="button" className="btn" disabled={!prev} onClick={() => prev && setWatch(prev.n)}>Précédente</button>
+              <button type="button" className="btn" disabled={!next} onClick={() => next && setWatch(next.n)}>Suivante</button>
+              <button type="button" className={'btn' + (done.has(cur.n) ? ' on' : '')} aria-pressed={done.has(cur.n)} onClick={() => toggle(cur.n)}>
+                <Tick />{done.has(cur.n) ? 'Vue' : 'Marquer comme vue'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </main>
+  )
+}
