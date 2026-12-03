@@ -6,6 +6,7 @@ type Chapter = { n: number; title: string; desc: string; videos: Video[] }
 const CH = chapters as Chapter[]
 const VIDEOS: Video[] = CH.flatMap((c) => c.videos)
 const PDF = 'guide-examen-statistique-inferentielle.pdf'
+const TABLES = 'tables-statistiques-bd2c.pdf'
 const COURSE_PDFS = [
   { file: 'cours-probabilites-statistique-2026-2027.pdf', dl: 'Cours_Probabilites_Statistique_Moussaten_2026-2027.pdf', title: 'Probabilités & Statistique · Cours et exercices', sub: 'S. Moussaten · FSAC · 2026-2027 · 72 pages' },
   { file: 'cours-statistique-inferentielle-BD2C.pdf', dl: 'Cours_Statistique_Inferentielle_BD2C_Moussaten.pdf', title: 'Statistique inférentielle · Cours et exercices', sub: 'S. Moussaten · Master BD2C · 93 pages' },
@@ -331,14 +332,15 @@ export default function App() {
               <a href={asset(PDF)} download="Guide_Examen_Statistique_Inferentielle_BD2C.pdf">Télécharger</a>
             </span>
           </div>
-          <div className="pdfcard soon">
+          <div className="pdfcard">
             <span className="pdf-ic" aria-hidden="true">PDF</span>
             <span className="pdf-meta">
               <span className="pdf-title">Tables statistiques · Normale, Student, χ², Fisher, Shapiro-Wilk</span>
-              <span className="pdf-sub">PDF à venir — le cours du professeur ne contient pas de tables imprimables complètes</span>
+              <span className="pdf-sub">valeurs calculées et vérifiées · 3 pages à imprimer</span>
             </span>
             <span className="pdf-actions">
-              <span className="pdf-wip">À venir</span>
+              <a href={asset(TABLES)} target="_blank" rel="noopener noreferrer">Ouvrir</a>
+              <a href={asset(TABLES)} download="Tables_Statistiques_BD2C.pdf">Télécharger</a>
             </span>
           </div>
         </div>
