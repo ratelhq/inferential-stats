@@ -6,6 +6,7 @@ type Chapter = { n: number; title: string; desc: string; videos: Video[] }
 const CH = chapters as Chapter[]
 const VIDEOS: Video[] = CH.flatMap((c) => c.videos)
 const PDF = 'guide-examen-v5.3.pdf'
+const YT_HOST = (() => { try { const q = new URLSearchParams(location.search).get('player'); if (q === 'youtube') localStorage.setItem('stats:player', 'youtube'); if (q === 'private') localStorage.removeItem('stats:player'); return localStorage.getItem('stats:player') === 'youtube' ? 'https://www.youtube.com' : 'https://www.youtube-nocookie.com' } catch { return 'https://www.youtube-nocookie.com' } })()
 const KEY = 'stats:v3'
 const OLD_KEY = 'stats:v2'
 const LEGACY = ["razAek6dRlc", "_ip2dV_BUTM", "ZQ4F7LfSCWg", "GysL1Qpp1ZA", "SWmkdKxXf_I", "Pc5kJBkPDbo", "JP1QKbDUCUc", "0F7P75zXIVE", "67CihQ5qRGQ", "zktT6VbQ74w", "xMmfPUoBTtM", "1gMq2TJwSh0", "TPYwJGf_vZg", "obbgLyTmgsY", "4mIUw7b324Y", "T0sZmZ75qG8", "2aphaT3zbk8", "8P0f6d0mx2M", "CCxayNWjAjc", "J0rLwkU0b6Y", "FxREenh3fgE", "34pLkrfq1qc", "1R6CiXwEOKs", "7XtpTEW7AP8", "lumk-ZyfXyE", "1_c3DIqRpIs", "DgRgIJrd7UQ", "qWxJkq7QFWY", "YJonxf9r5iQ", "7dH9y2hNWIY", "oeyU5Ui5lQw", "f7gfCutYXbU", "-Xn1nmHjnHU", "cVpo6yuesuw", "UOcPyVSiEpk", "reo8fj8bwzM", "6rTUKQf3nrY", "6ATLYI2X_78"]
@@ -146,7 +147,7 @@ export default function App() {
     const fallback = () => {
       host.innerHTML = ''
       const f = document.createElement('iframe')
-      f.src = `https://www.youtube-nocookie.com/embed/${ytVid.current}?autoplay=1&rel=0&modestbranding=1&playsinline=1`
+      f.src = `${YT_HOST}/embed/${ytVid.current}?autoplay=1&rel=0&modestbranding=1&playsinline=1`
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
       f.allowFullscreen = true
       f.title = 'Vidéo'
@@ -161,7 +162,7 @@ export default function App() {
       host.innerHTML = ''
       host.appendChild(el)
       ytRef.current = new w.YT.Player(el, {
-        host: 'https://www.youtube-nocookie.com',
+        host: YT_HOST,
         videoId: start,
         playerVars: { autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1, fs: 1, origin: window.location.origin },
         events: {
@@ -197,7 +198,7 @@ export default function App() {
       ytVid.current = id
       setVidErr(false)
       if (ytRef.current?.loadVideoById) ytRef.current.loadVideoById(id)
-      else { const f = ytHost.current?.querySelector('iframe'); if (f) f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1` }
+      else { const f = ytHost.current?.querySelector('iframe'); if (f) f.src = `${YT_HOST}/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1` }
     }
   }, [watch])
 
