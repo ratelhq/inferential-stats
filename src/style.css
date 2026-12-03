@@ -127,6 +127,10 @@ a{color:var(--ink)}
 .pdf-actions{flex:0 0 auto;display:flex;gap:14px;white-space:nowrap}
 .pdf-actions a{font-size:12px;font-weight:600;color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ink-4)}
 .pdf-actions a:hover{text-decoration-color:currentColor}
+.pdf-wip{font-size:12px;font-weight:600;color:var(--ink-3);border:1px dashed var(--ink-4);border-radius:999px;padding:4px 10px}
+.pdfcard.soon .pdf-title{color:var(--ink-2)}
+.vnote{font-size:12px;line-height:18px;color:var(--accent-ink);margin-top:3px}
+.prio{color:var(--accent-ink);font-weight:600}
 @media (max-width:719px){
   .pdfcard{flex-direction:column;align-items:stretch;gap:0;border-left:3px solid var(--accent);padding:14px 14px 12px 16px}
   .pdf-ic{width:auto;height:auto;align-self:flex-start;padding:3px 7px;border-width:1.5px;font-size:9px;margin-bottom:10px}

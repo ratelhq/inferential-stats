@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import chapters from './chapters.json'
 
-type Video = { n: number; id: string; title: string; channel: string; lang: string; topic: string }
+type Video = { n: number; id: string; title: string; channel: string; lang: string; topic: string; note?: string }
 type Chapter = { n: number; title: string; desc: string; videos: Video[] }
 const CH = chapters as Chapter[]
 const VIDEOS: Video[] = CH.flatMap((c) => c.videos)
@@ -285,7 +285,7 @@ export default function App() {
       {CH.map((c) => (
         <section className="group" key={c.n}>
           <hgroup className="ghead">
-            <p className="glabel">Chapitre {c.n} du cours</p>
+            <p className="glabel">Chapitre {c.n} du cours{c.n !== 2 && <span className="prio"> · Prioritaire examen</span>}</p>
             <h2 className="gheading">{c.title}</h2>
           </hgroup>
           <p className="sub">{c.desc}</p>
@@ -298,6 +298,7 @@ export default function App() {
                   <div className="body">
                     <button type="button" className="link" onClick={() => setWatch(v.id)}>{v.title}</button>
                     <div className="meta">{v.channel} · {v.lang} · {v.topic}</div>
+                    {v.note && <div className="vnote">{v.note}</div>}
                   </div>
                   <button type="button" className={'chk' + (d ? ' on' : '') + (pop === v.id ? ' pop' : '')} aria-pressed={d} aria-label={d ? `Marquer la vidéo ${v.n} comme non vue` : `Marquer la vidéo ${v.n} comme vue`} title={d ? 'Vue' : 'Marquer comme vue'} onClick={() => toggle(v.id)}>
                     <Seal />
@@ -328,6 +329,16 @@ export default function App() {
             <span className="pdf-actions">
               <a href={asset(PDF)} target="_blank" rel="noopener noreferrer">Ouvrir</a>
               <a href={asset(PDF)} download="Guide_Examen_Statistique_Inferentielle_BD2C.pdf">Télécharger</a>
+            </span>
+          </div>
+          <div className="pdfcard soon">
+            <span className="pdf-ic" aria-hidden="true">PDF</span>
+            <span className="pdf-meta">
+              <span className="pdf-title">Tables statistiques · Normale, Student, χ², Fisher, Shapiro-Wilk</span>
+              <span className="pdf-sub">PDF à venir — le cours du professeur ne contient pas de tables imprimables complètes</span>
+            </span>
+            <span className="pdf-actions">
+              <span className="pdf-wip">À venir</span>
             </span>
           </div>
         </div>

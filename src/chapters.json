@@ -1,390 +1,416 @@
 [
- {
-  "n": 1,
-  "title": "Probabilités et variables aléatoires",
-  "desc": "Sections 1.1 à 1.5 : dénombrement, événements, probabilité conditionnelle, lois discrètes et continues.",
-  "videos": [
-   {
+  {
     "n": 1,
-    "id": "razAek6dRlc",
-    "title": "Calcul des probabilités #3 : le principe fondamental de l'analyse combinatoire",
-    "channel": "Aderdour Mustapha",
-    "lang": "Darija",
-    "topic": "1.1 Dénombrement"
-   },
-   {
+    "title": "Probabilités et variables aléatoires",
+    "desc": "Sections 1.1 à 1.5 : dénombrement, événements, probabilité conditionnelle, lois discrètes et continues.",
+    "videos": [
+      {
+        "n": 1,
+        "id": "razAek6dRlc",
+        "title": "Calcul des probabilités #3 : le principe fondamental de l'analyse combinatoire",
+        "channel": "Aderdour Mustapha",
+        "lang": "Darija",
+        "topic": "1.1 Dénombrement"
+      },
+      {
+        "n": 2,
+        "id": "_ip2dV_BUTM",
+        "title": "Utiliser les combinaisons pour dénombrer",
+        "channel": "Yvan Monka",
+        "lang": "Français",
+        "topic": "1.1 Dénombrement"
+      },
+      {
+        "n": 3,
+        "id": "ZQ4F7LfSCWg",
+        "title": "Calcul des probabilités #1 : expérience aléatoire, univers, événement",
+        "channel": "Aderdour Mustapha",
+        "lang": "Darija",
+        "topic": "1.2 Vocabulaire"
+      },
+      {
+        "n": 4,
+        "id": "GysL1Qpp1ZA",
+        "title": "Calcul des probabilités #2 : les ensembles",
+        "channel": "Aderdour Mustapha",
+        "lang": "Darija",
+        "topic": "1.3 Opérations sur les événements"
+      },
+      {
+        "n": 5,
+        "id": "SWmkdKxXf_I",
+        "title": "Calculer une probabilité conditionnelle (formule)",
+        "channel": "Yvan Monka",
+        "lang": "Français",
+        "topic": "1.4.2 Indépendance et conditionnelle"
+      },
+      {
+        "n": 6,
+        "id": "Pc5kJBkPDbo",
+        "title": "Construire un arbre pondéré",
+        "channel": "Yvan Monka",
+        "lang": "Français",
+        "topic": "1.4.3 Probabilités totales"
+      },
+      {
+        "n": 7,
+        "id": "NYWnaKs3iu0",
+        "title": "Théorème de Bayes",
+        "channel": "Thierry Ancelle",
+        "lang": "Français",
+        "topic": "1.4.3 Formule de Bayes"
+      },
+      {
+        "n": 8,
+        "id": "JP1QKbDUCUc",
+        "title": "Probabilités S2, chap. 2 : calcul des probabilités",
+        "channel": "LangAdvance (faculté, Maroc)",
+        "lang": "Français",
+        "topic": "1.4 Niveau licence"
+      },
+      {
+        "n": 9,
+        "id": "0F7P75zXIVE",
+        "title": "Les variables aléatoires à une seule dimension, partie 1",
+        "channel": "LangAdvance (faculté, Maroc)",
+        "lang": "Français",
+        "topic": "1.5.1 VA discrètes"
+      },
+      {
+        "n": 10,
+        "id": "67CihQ5qRGQ",
+        "title": "Les variables aléatoires à une seule dimension, partie 2",
+        "channel": "LangAdvance (faculté, Maroc)",
+        "lang": "Français",
+        "topic": "1.5.1 Espérance et variance"
+      },
+      {
+        "n": 11,
+        "id": "zktT6VbQ74w",
+        "title": "TD 5 : les lois de probabilités d'une VA discrète",
+        "channel": "LangAdvance (faculté, Maroc)",
+        "lang": "Français",
+        "topic": "Bernoulli, binomiale, géométrique, Poisson"
+      },
+      {
+        "n": 12,
+        "id": "xMmfPUoBTtM",
+        "title": "Le cours : loi binomiale",
+        "channel": "Yvan Monka",
+        "lang": "Français",
+        "topic": "Loi binomiale"
+      },
+      {
+        "n": 13,
+        "id": "1gMq2TJwSh0",
+        "title": "Exercice : calculer une probabilité avec une loi binomiale",
+        "channel": "Yvan Monka",
+        "lang": "Français",
+        "topic": "Loi binomiale, entraînement"
+      },
+      {
+        "n": 14,
+        "id": "hg7V5cj2QYE",
+        "title": "Calculer une probabilité pour une loi géométrique",
+        "channel": "Yvan Monka",
+        "lang": "Français",
+        "topic": "Loi géométrique"
+      },
+      {
+        "n": 15,
+        "id": "yXkKR-SvXA8",
+        "title": "Loi de Poisson",
+        "channel": "Youness Quaram",
+        "lang": "Français",
+        "topic": "Loi de Poisson"
+      },
+      {
+        "n": 16,
+        "id": "dic4qpPe9lE",
+        "title": "Probabilité continue : densité de probabilité (cours)",
+        "channel": "jaicompris Maths",
+        "lang": "Français",
+        "topic": "1.5.2 Densité de probabilité"
+      },
+      {
+        "n": 17,
+        "id": "jmssx1ypZjg",
+        "title": "Loi uniforme continue",
+        "channel": "Mathéma-TIC",
+        "lang": "Français",
+        "topic": "1.5.2 Loi uniforme"
+      },
+      {
+        "n": 18,
+        "id": "tL8-UTORSLM",
+        "title": "Utiliser la loi exponentielle",
+        "channel": "Yvan Monka",
+        "lang": "Français",
+        "topic": "1.5.2 Loi exponentielle"
+      },
+      {
+        "n": 19,
+        "id": "TPYwJGf_vZg",
+        "title": "TD 6 : les lois d'une VA continue (la loi normale)",
+        "channel": "LangAdvance (faculté, Maroc)",
+        "lang": "Français",
+        "topic": "1.5.2 Loi normale"
+      },
+      {
+        "n": 20,
+        "id": "obbgLyTmgsY",
+        "title": "Utiliser la loi normale",
+        "channel": "Yvan Monka",
+        "lang": "Français",
+        "topic": "1.5.2 Loi normale, table"
+      },
+      {
+        "n": 21,
+        "id": "-juBkfdb7qk",
+        "title": "Lois de probabilités : loi normale 1 (TD)",
+        "channel": "Jeff et des Maths",
+        "lang": "Français",
+        "topic": "1.5.2 Loi normale, exercices"
+      },
+      {
+        "n": 22,
+        "id": "4mIUw7b324Y",
+        "title": "TD 7 : approximation des lois de probabilités",
+        "channel": "LangAdvance (faculté, Maroc)",
+        "lang": "Français",
+        "topic": "Approximation par la loi normale et de Poisson"
+      }
+    ]
+  },
+  {
     "n": 2,
-    "id": "_ip2dV_BUTM",
-    "title": "Utiliser les combinaisons pour dénombrer",
-    "channel": "Yvan Monka",
-    "lang": "Français",
-    "topic": "1.1 Dénombrement"
-   },
-   {
+    "title": "Statistique descriptive",
+    "desc": "Sections 2.2 à 2.4 : univariée, calculatrice Casio, bivariée, corrélation et régression.",
+    "videos": [
+      {
+        "n": 23,
+        "id": "T0sZmZ75qG8",
+        "title": "Statistiques descriptives S1 : les bases",
+        "channel": "LangAdvance (faculté, Maroc)",
+        "lang": "Français",
+        "topic": "2.2.1 Vocabulaire"
+      },
+      {
+        "n": 24,
+        "id": "2aphaT3zbk8",
+        "title": "Statistique descriptive S1 : caractéristiques de tendance centrale",
+        "channel": "LangAdvance (faculté, Maroc)",
+        "lang": "Français",
+        "topic": "2.2.2 Moyenne, médiane, mode"
+      },
+      {
+        "n": 25,
+        "id": "8P0f6d0mx2M",
+        "title": "Tuto Casio : calculer les indicateurs statistiques",
+        "channel": "MathLP73",
+        "lang": "Français",
+        "topic": "2.2.4 Calculatrice, série à une variable"
+      },
+      {
+        "n": 26,
+        "id": "CCxayNWjAjc",
+        "title": "Prise en main de la Casio fx-92 Collège",
+        "channel": "CASIO Education France",
+        "lang": "Français",
+        "topic": "2.2.4 Le modèle du cours"
+      },
+      {
+        "n": 27,
+        "id": "J0rLwkU0b6Y",
+        "title": "Statistique descriptive S1 : analyse bivariée",
+        "channel": "LangAdvance (faculté, Maroc)",
+        "lang": "Français",
+        "topic": "2.3 Contingence, covariance"
+      },
+      {
+        "n": 28,
+        "id": "FxREenh3fgE",
+        "title": "Calculer un coefficient de corrélation",
+        "channel": "Yvan Monka",
+        "lang": "Français",
+        "topic": "2.3.3 Corrélation"
+      },
+      {
+        "n": 29,
+        "id": "34pLkrfq1qc",
+        "title": "Méthode des moindres carrés",
+        "channel": "Les Bons Profs",
+        "lang": "Français",
+        "topic": "2.3.3 Droite de régression"
+      },
+      {
+        "n": 30,
+        "id": "1R6CiXwEOKs",
+        "title": "Statistique descriptive S1 : exercices corrigés",
+        "channel": "LangAdvance (faculté, Maroc)",
+        "lang": "Français",
+        "topic": "2.4 Exercices"
+      }
+    ]
+  },
+  {
     "n": 3,
-    "id": "ZQ4F7LfSCWg",
-    "title": "Calcul des probabilités #1 : expérience aléatoire, univers, événement",
-    "channel": "Aderdour Mustapha",
-    "lang": "Darija",
-    "topic": "1.2 Vocabulaire"
-   },
-   {
+    "title": "Échantillonnage et estimation",
+    "desc": "Sections 3.1 et 3.2 : distributions d'échantillonnage, estimation ponctuelle, intervalles de confiance.",
+    "videos": [
+      {
+        "n": 31,
+        "id": "7XtpTEW7AP8",
+        "title": "TD 1 : lois de probabilités et théorie de l'échantillonnage",
+        "channel": "LangAdvance (faculté, Maroc)",
+        "lang": "Français",
+        "topic": "3.1 Échantillonnage"
+      },
+      {
+        "n": 32,
+        "id": "C7eSpaHLxH0",
+        "title": "Estimateurs et estimation statistique",
+        "channel": "univers data",
+        "lang": "Français",
+        "topic": "3.2.1 Estimateur et estimation"
+      },
+      {
+        "n": 33,
+        "id": "lumk-ZyfXyE",
+        "title": "TD 2 : théorie de l'estimation",
+        "channel": "LangAdvance (faculté, Maroc)",
+        "lang": "Français",
+        "topic": "3.2.1 Estimation ponctuelle"
+      },
+      {
+        "n": 34,
+        "id": "1_c3DIqRpIs",
+        "title": "TD 2 : théorie de l'estimation, partie 2",
+        "channel": "LangAdvance (faculté, Maroc)",
+        "lang": "Français",
+        "topic": "3.2.2 Intervalles de confiance"
+      },
+      {
+        "n": 35,
+        "id": "DgRgIJrd7UQ",
+        "title": "Intervalle de confiance : estimer une proportion",
+        "channel": "jaicompris Maths",
+        "lang": "Français",
+        "topic": "3.2.2 IC d'une proportion"
+      },
+      {
+        "n": 36,
+        "id": "c3OabeR9hPE",
+        "title": "Estimation par intervalle de confiance d'une variance",
+        "channel": "Café éco",
+        "lang": "Français",
+        "topic": "3.2.2 IC d'une variance (khi-deux)"
+      },
+      {
+        "n": 37,
+        "id": "5EtVolS6Gz0",
+        "title": "Taille d'échantillon pour une marge d'erreur donnée",
+        "channel": "Réussiraucégep",
+        "lang": "Français",
+        "topic": "3.2.2 Taille de l'échantillon"
+      }
+    ]
+  },
+  {
     "n": 4,
-    "id": "GysL1Qpp1ZA",
-    "title": "Calcul des probabilités #2 : les ensembles",
-    "channel": "Aderdour Mustapha",
-    "lang": "Darija",
-    "topic": "1.3 Opérations sur les événements"
-   },
-   {
-    "n": 5,
-    "id": "SWmkdKxXf_I",
-    "title": "Calculer une probabilité conditionnelle (formule)",
-    "channel": "Yvan Monka",
-    "lang": "Français",
-    "topic": "1.4.2 Indépendance et conditionnelle"
-   },
-   {
-    "n": 6,
-    "id": "Pc5kJBkPDbo",
-    "title": "Construire un arbre pondéré",
-    "channel": "Yvan Monka",
-    "lang": "Français",
-    "topic": "1.4.3 Probabilités totales"
-   },
-   {
-    "n": 7,
-    "id": "NYWnaKs3iu0",
-    "title": "Théorème de Bayes",
-    "channel": "Thierry Ancelle",
-    "lang": "Français",
-    "topic": "1.4.4 Formule de Bayes"
-   },
-   {
-    "n": 8,
-    "id": "JP1QKbDUCUc",
-    "title": "Probabilités S2, chap. 2 : calcul des probabilités",
-    "channel": "LangAdvance (faculté, Maroc)",
-    "lang": "Français",
-    "topic": "1.4 Niveau licence"
-   },
-   {
-    "n": 9,
-    "id": "0F7P75zXIVE",
-    "title": "Les variables aléatoires à une seule dimension, partie 1",
-    "channel": "LangAdvance (faculté, Maroc)",
-    "lang": "Français",
-    "topic": "1.5.1 VA discrètes"
-   },
-   {
-    "n": 10,
-    "id": "67CihQ5qRGQ",
-    "title": "Les variables aléatoires à une seule dimension, partie 2",
-    "channel": "LangAdvance (faculté, Maroc)",
-    "lang": "Français",
-    "topic": "1.5.1 Espérance et variance"
-   },
-   {
-    "n": 11,
-    "id": "zktT6VbQ74w",
-    "title": "TD 5 : les lois de probabilités d'une VA discrète",
-    "channel": "LangAdvance (faculté, Maroc)",
-    "lang": "Français",
-    "topic": "Bernoulli, binomiale, géométrique, Poisson"
-   },
-   {
-    "n": 12,
-    "id": "xMmfPUoBTtM",
-    "title": "Le cours : loi binomiale",
-    "channel": "Yvan Monka",
-    "lang": "Français",
-    "topic": "Loi binomiale"
-   },
-   {
-    "n": 13,
-    "id": "1gMq2TJwSh0",
-    "title": "Exercice : calculer une probabilité avec une loi binomiale",
-    "channel": "Yvan Monka",
-    "lang": "Français",
-    "topic": "Loi binomiale, entraînement"
-   },
-   {
-    "n": 14,
-    "id": "hg7V5cj2QYE",
-    "title": "Calculer une probabilité pour une loi géométrique",
-    "channel": "Yvan Monka",
-    "lang": "Français",
-    "topic": "Loi géométrique"
-   },
-   {
-    "n": 15,
-    "id": "yXkKR-SvXA8",
-    "title": "Loi de Poisson",
-    "channel": "Youness Quaram",
-    "lang": "Français",
-    "topic": "Loi de Poisson"
-   },
-   {
-    "n": 16,
-    "id": "dic4qpPe9lE",
-    "title": "Probabilité continue : densité de probabilité (cours)",
-    "channel": "jaicompris Maths",
-    "lang": "Français",
-    "topic": "1.5.2 Densité de probabilité"
-   },
-   {
-    "n": 17,
-    "id": "jmssx1ypZjg",
-    "title": "Loi uniforme continue",
-    "channel": "Mathéma-TIC",
-    "lang": "Français",
-    "topic": "1.5.2 Loi uniforme"
-   },
-   {
-    "n": 18,
-    "id": "TPYwJGf_vZg",
-    "title": "TD 6 : les lois d'une VA continue (la loi normale)",
-    "channel": "LangAdvance (faculté, Maroc)",
-    "lang": "Français",
-    "topic": "1.5.2 Loi normale"
-   },
-   {
-    "n": 19,
-    "id": "obbgLyTmgsY",
-    "title": "Utiliser la loi normale",
-    "channel": "Yvan Monka",
-    "lang": "Français",
-    "topic": "1.5.2 Loi normale, table"
-   },
-   {
-    "n": 20,
-    "id": "-juBkfdb7qk",
-    "title": "Lois de probabilités : loi normale 1 (TD)",
-    "channel": "Jeff et des Maths",
-    "lang": "Français",
-    "topic": "1.5.2 Loi normale, exercices"
-   },
-   {
-    "n": 21,
-    "id": "4mIUw7b324Y",
-    "title": "TD 7 : approximation des lois de probabilités",
-    "channel": "LangAdvance (faculté, Maroc)",
-    "lang": "Français",
-    "topic": "Approximation par la loi normale"
-   }
-  ]
- },
- {
-  "n": 2,
-  "title": "Statistique descriptive",
-  "desc": "Sections 2.2 à 2.4 : univariée, calculatrice Casio, bivariée, corrélation et régression.",
-  "videos": [
-   {
-    "n": 22,
-    "id": "T0sZmZ75qG8",
-    "title": "Statistiques descriptives S1 : les bases",
-    "channel": "LangAdvance (faculté, Maroc)",
-    "lang": "Français",
-    "topic": "2.2.1 Vocabulaire"
-   },
-   {
-    "n": 23,
-    "id": "2aphaT3zbk8",
-    "title": "Statistique descriptive S1 : caractéristiques de tendance centrale",
-    "channel": "LangAdvance (faculté, Maroc)",
-    "lang": "Français",
-    "topic": "2.2.2 Moyenne, médiane, mode"
-   },
-   {
-    "n": 24,
-    "id": "8P0f6d0mx2M",
-    "title": "Tuto Casio : calculer les indicateurs statistiques",
-    "channel": "MathLP73",
-    "lang": "Français",
-    "topic": "2.2.4 Calculatrice, série à une variable"
-   },
-   {
-    "n": 25,
-    "id": "CCxayNWjAjc",
-    "title": "Prise en main de la Casio fx-92 Collège",
-    "channel": "CASIO Education France",
-    "lang": "Français",
-    "topic": "2.2.4 Le modèle du cours"
-   },
-   {
-    "n": 26,
-    "id": "J0rLwkU0b6Y",
-    "title": "Statistique descriptive S1 : analyse bivariée",
-    "channel": "LangAdvance (faculté, Maroc)",
-    "lang": "Français",
-    "topic": "2.3 Contingence, covariance"
-   },
-   {
-    "n": 27,
-    "id": "FxREenh3fgE",
-    "title": "Calculer un coefficient de corrélation",
-    "channel": "Yvan Monka",
-    "lang": "Français",
-    "topic": "2.3.3 Corrélation"
-   },
-   {
-    "n": 28,
-    "id": "34pLkrfq1qc",
-    "title": "Méthode des moindres carrés",
-    "channel": "Les Bons Profs",
-    "lang": "Français",
-    "topic": "2.3.3 Droite de régression"
-   },
-   {
-    "n": 29,
-    "id": "1R6CiXwEOKs",
-    "title": "Statistique descriptive S1 : exercices corrigés",
-    "channel": "LangAdvance (faculté, Maroc)",
-    "lang": "Français",
-    "topic": "2.4 Exercices"
-   }
-  ]
- },
- {
-  "n": 3,
-  "title": "Échantillonnage et estimation",
-  "desc": "Sections 3.1 et 3.2 : distributions d'échantillonnage, estimation ponctuelle, intervalles de confiance.",
-  "videos": [
-   {
-    "n": 30,
-    "id": "7XtpTEW7AP8",
-    "title": "TD 1 : lois de probabilités et théorie de l'échantillonnage",
-    "channel": "LangAdvance (faculté, Maroc)",
-    "lang": "Français",
-    "topic": "3.1 Échantillonnage"
-   },
-   {
-    "n": 31,
-    "id": "C7eSpaHLxH0",
-    "title": "Estimateurs et estimation statistique",
-    "channel": "univers data",
-    "lang": "Français",
-    "topic": "3.2.1 Estimateur et estimation"
-   },
-   {
-    "n": 32,
-    "id": "lumk-ZyfXyE",
-    "title": "TD 2 : théorie de l'estimation",
-    "channel": "LangAdvance (faculté, Maroc)",
-    "lang": "Français",
-    "topic": "3.2.1 Estimation ponctuelle"
-   },
-   {
-    "n": 33,
-    "id": "1_c3DIqRpIs",
-    "title": "TD 2 : théorie de l'estimation, partie 2",
-    "channel": "LangAdvance (faculté, Maroc)",
-    "lang": "Français",
-    "topic": "3.2.2 Intervalles de confiance"
-   },
-   {
-    "n": 34,
-    "id": "DgRgIJrd7UQ",
-    "title": "Intervalle de confiance : estimer une proportion",
-    "channel": "jaicompris Maths",
-    "lang": "Français",
-    "topic": "3.2.2 IC d'une proportion"
-   }
-  ]
- },
- {
-  "n": 4,
-  "title": "Tests d'hypothèses",
-  "desc": "Sections 4.1 à 4.5 : conformité, khi-deux, comparaisons de proportions, variances et moyennes, Shapiro-Wilk.",
-  "videos": [
-   {
-    "n": 35,
-    "id": "qWxJkq7QFWY",
-    "title": "Principes des tests statistiques",
-    "channel": "Thierry Ancelle",
-    "lang": "Français",
-    "topic": "4.1 Introduction"
-   },
-   {
-    "n": 36,
-    "id": "YJonxf9r5iQ",
-    "title": "TD 3 : tests de signification",
-    "channel": "LangAdvance, Pr. Rachida El Yamani",
-    "lang": "Français",
-    "topic": "4.2 Tests de conformité"
-   },
-   {
-    "n": 37,
-    "id": "7dH9y2hNWIY",
-    "title": "TD 3 : tests de signification, partie 2",
-    "channel": "LangAdvance (faculté, Maroc)",
-    "lang": "Français",
-    "topic": "4.2 Conformité, suite"
-   },
-   {
-    "n": 38,
-    "id": "oeyU5Ui5lQw",
-    "title": "TD 3 : tests de signification, partie 3",
-    "channel": "LangAdvance (faculté, Maroc)",
-    "lang": "Français",
-    "topic": "4.2.3 Variance"
-   },
-   {
-    "n": 39,
-    "id": "f7gfCutYXbU",
-    "title": "Test t de Student et test de moyenne Z",
-    "channel": "KhanAcademyFrancophone",
-    "lang": "Français",
-    "topic": "4.2.2 Test de la moyenne"
-   },
-   {
-    "n": 40,
-    "id": "-Xn1nmHjnHU",
-    "title": "Test du Chi 2, test d'hypothèse",
-    "channel": "univers data",
-    "lang": "Français",
-    "topic": "4.3 Indépendance du khi-deux"
-   },
-   {
-    "n": 41,
-    "id": "cVpo6yuesuw",
-    "title": "Test du khi deux (test d'adéquation)",
-    "channel": "KhanAcademyFrancophone",
-    "lang": "Français",
-    "topic": "4.3 Complément"
-   },
-   {
-    "n": 42,
-    "id": "UOcPyVSiEpk",
-    "title": "TD 4 : test de comparaison",
-    "channel": "LangAdvance, Pr. Rachida El Yamani",
-    "lang": "Français",
-    "topic": "4.4 Deux proportions, variances, moyennes"
-   },
-   {
-    "n": 43,
-    "id": "reo8fj8bwzM",
-    "title": "TD 4 : test de comparaison (2022-2023)",
-    "channel": "LangAdvance, Pr. Rachida El Yamani",
-    "lang": "Français",
-    "topic": "4.4 Fisher et Student, entraînement"
-   },
-   {
-    "n": 44,
-    "id": "6rTUKQf3nrY",
-    "title": "Le test de Shapiro-Wilk en 2 minutes",
-    "channel": "univers data",
-    "lang": "Français",
-    "topic": "4.5 Test de normalité"
-   },
-   {
-    "n": 45,
-    "id": "6ATLYI2X_78",
-    "title": "Statistique inférentielle : solution des TD, série 1",
-    "channel": "LangAdvance, Pr. Rachid Smouni",
-    "lang": "Français",
-    "topic": "4.7 Exercices de révisions"
-   }
-  ]
- }
+    "title": "Tests d'hypothèses",
+    "desc": "Sections 4.1 à 4.5 : conformité, khi-deux, comparaisons de proportions, variances et moyennes, Shapiro-Wilk.",
+    "videos": [
+      {
+        "n": 38,
+        "id": "qWxJkq7QFWY",
+        "title": "Principes des tests statistiques",
+        "channel": "Thierry Ancelle",
+        "lang": "Français",
+        "topic": "4.1 Introduction"
+      },
+      {
+        "n": 39,
+        "id": "YJonxf9r5iQ",
+        "title": "TD 3 : tests de signification",
+        "channel": "LangAdvance, Pr. Rachida El Yamani",
+        "lang": "Français",
+        "topic": "4.2 Tests de conformité"
+      },
+      {
+        "n": 40,
+        "id": "7dH9y2hNWIY",
+        "title": "TD 3 : tests de signification, partie 2",
+        "channel": "LangAdvance (faculté, Maroc)",
+        "lang": "Français",
+        "topic": "4.2 Conformité, suite"
+      },
+      {
+        "n": 41,
+        "id": "oeyU5Ui5lQw",
+        "title": "TD 3 : tests de signification, partie 3",
+        "channel": "LangAdvance (faculté, Maroc)",
+        "lang": "Français",
+        "topic": "4.2.3 Variance"
+      },
+      {
+        "n": 42,
+        "id": "f7gfCutYXbU",
+        "title": "Test t de Student et test de moyenne Z",
+        "channel": "KhanAcademyFrancophone",
+        "lang": "Français",
+        "topic": "4.2.2 Test de la moyenne"
+      },
+      {
+        "n": 43,
+        "id": "-Xn1nmHjnHU",
+        "title": "Test du Chi 2, test d'hypothèse",
+        "channel": "univers data",
+        "lang": "Français",
+        "topic": "4.3 Indépendance du khi-deux"
+      },
+      {
+        "n": 44,
+        "id": "cVpo6yuesuw",
+        "title": "Test du khi deux (test d'adéquation)",
+        "channel": "KhanAcademyFrancophone",
+        "lang": "Français",
+        "topic": "4.3 Complément",
+        "note": "Hors programme (bonus) — le cours ne traite que le khi-deux d'indépendance, ddl = (k-1)(l-1)."
+      },
+      {
+        "n": 45,
+        "id": "UOcPyVSiEpk",
+        "title": "TD 4 : test de comparaison",
+        "channel": "LangAdvance, Pr. Rachida El Yamani",
+        "lang": "Français",
+        "topic": "4.4 Deux proportions, variances, moyennes"
+      },
+      {
+        "n": 46,
+        "id": "reo8fj8bwzM",
+        "title": "TD 4 : test de comparaison (2022-2023)",
+        "channel": "LangAdvance, Pr. Rachida El Yamani",
+        "lang": "Français",
+        "topic": "4.4 Fisher et Student, entraînement"
+      },
+      {
+        "n": 47,
+        "id": "6rTUKQf3nrY",
+        "title": "Le test de Shapiro-Wilk en 2 minutes",
+        "channel": "univers data",
+        "lang": "Français",
+        "topic": "4.5 Test de normalité",
+        "note": "Concept uniquement — voir la fiche 39 et les corrigés E6/R7 du Guide d'examen pour le calcul manuel (d_i, a_i, W = b²/T²)."
+      },
+      {
+        "n": 48,
+        "id": "6ATLYI2X_78",
+        "title": "Statistique inférentielle : solution des TD, série 1",
+        "channel": "LangAdvance, Pr. Rachid Smouni",
+        "lang": "Français",
+        "topic": "4.7 Exercices de révisions"
+      }
+    ]
+  }
 ]
