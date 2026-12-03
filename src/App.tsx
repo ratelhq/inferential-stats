@@ -61,6 +61,35 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  const dragRef = useRef<{ y: number; t: number; dy: number } | null>(null)
+  const sheet = () => closeRef.current
+  const onDown = (e: React.PointerEvent) => {
+    if (!window.matchMedia('(max-width:719px)').matches) return
+    dragRef.current = { y: e.clientY, t: e.timeStamp, dy: 0 }
+    ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+    const s = sheet(); if (s) s.style.transition = 'none'
+  }
+  const onMove = (e: React.PointerEvent) => {
+    const d = dragRef.current; const s = sheet(); if (!d || !s) return
+    d.dy = Math.max(0, e.clientY - d.y)
+    s.style.transform = `translateY(${d.dy}px)`
+    const sc = s.parentElement; if (sc) sc.style.background = `rgba(77,53,51,${0.4 * Math.max(0, 1 - d.dy / 500)})`
+  }
+  const onUp = (e: React.PointerEvent) => {
+    const d = dragRef.current; const s = sheet(); dragRef.current = null
+    if (!d || !s) return
+    const v = d.dy / Math.max(1, e.timeStamp - d.t)
+    s.style.transition = 'transform .22s ease'
+    if (d.dy > 110 || (v > 0.6 && d.dy > 30)) {
+      s.style.transform = 'translateY(105%)'
+      window.setTimeout(() => setWatch(null), 200)
+    } else {
+      s.style.transform = ''
+      const sc = s.parentElement; if (sc) sc.style.background = ''
+    }
+  }
+  const drag = { onPointerDown: onDown, onPointerMove: onMove, onPointerUp: onUp, onPointerCancel: onUp }
+
   const open = watch !== null
   useEffect(() => {
     if (!open) return
@@ -207,7 +236,8 @@ export default function App() {
       {cur && (
         <div className="scrim" onClick={() => setWatch(null)}>
           <div className="player" ref={closeRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={cur.title} onClick={(e) => e.stopPropagation()}>
-            <div className="ptop">
+            <div className="grab" {...drag} aria-hidden="true"><i /></div>
+            <div className="ptop" {...drag}>
               <span className="pcount">Vidéo {cur.n} sur {total}</span>
               <button type="button" className="x" aria-label="Fermer la vidéo" title="Fermer (Échap)" onClick={() => setWatch(null)}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></svg>
@@ -215,7 +245,7 @@ export default function App() {
               </button>
             </div>
             <div className="frame" ref={ytHost} />
-            <div className="ptitle">
+            <div className="ptitle" {...drag}>
               <span className="num">{cur.n}</span>
               <div><b>{cur.title}</b><small>{cur.channel} · {cur.lang}</small></div>
             </div>
