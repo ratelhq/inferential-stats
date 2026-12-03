@@ -23,6 +23,19 @@ const load = (): string[] => {
   return []
 }
 
+const SEAL = 'M22.90 12.00 L22.85 12.43 L22.70 12.84 L22.46 13.24 L22.15 13.61 L21.81 13.95 L21.45 14.27 L21.12 14.57 L20.82 14.87 L20.58 15.16 L20.41 15.48 L20.30 15.83 L20.26 16.21 L20.26 16.63 L20.29 17.08 L20.31 17.56 L20.32 18.04 L20.27 18.52 L20.16 18.97 L19.97 19.37 L19.71 19.71 L19.37 19.97 L18.97 20.16 L18.52 20.27 L18.04 20.32 L17.56 20.31 L17.08 20.29 L16.63 20.26 L16.21 20.26 L15.83 20.30 L15.48 20.41 L15.16 20.58 L14.87 20.82 L14.57 21.12 L14.27 21.45 L13.95 21.81 L13.61 22.15 L13.24 22.46 L12.84 22.70 L12.43 22.85 L12.00 22.90 L11.57 22.85 L11.16 22.70 L10.76 22.46 L10.39 22.15 L10.05 21.81 L9.73 21.45 L9.43 21.12 L9.13 20.82 L8.84 20.58 L8.52 20.41 L8.17 20.30 L7.79 20.26 L7.37 20.26 L6.92 20.29 L6.44 20.31 L5.96 20.32 L5.48 20.27 L5.03 20.16 L4.63 19.97 L4.29 19.71 L4.03 19.37 L3.84 18.97 L3.73 18.52 L3.68 18.04 L3.69 17.56 L3.71 17.08 L3.74 16.63 L3.74 16.21 L3.70 15.83 L3.59 15.48 L3.42 15.16 L3.18 14.87 L2.88 14.57 L2.55 14.27 L2.19 13.95 L1.85 13.61 L1.54 13.24 L1.30 12.84 L1.15 12.43 L1.10 12.00 L1.15 11.57 L1.30 11.16 L1.54 10.76 L1.85 10.39 L2.19 10.05 L2.55 9.73 L2.88 9.43 L3.18 9.13 L3.42 8.84 L3.59 8.52 L3.70 8.17 L3.74 7.79 L3.74 7.37 L3.71 6.92 L3.69 6.44 L3.68 5.96 L3.73 5.48 L3.84 5.03 L4.03 4.63 L4.29 4.29 L4.63 4.03 L5.03 3.84 L5.48 3.73 L5.96 3.68 L6.44 3.69 L6.92 3.71 L7.37 3.74 L7.79 3.74 L8.17 3.70 L8.52 3.59 L8.84 3.42 L9.13 3.18 L9.43 2.88 L9.73 2.55 L10.05 2.19 L10.39 1.85 L10.76 1.54 L11.16 1.30 L11.57 1.15 L12.00 1.10 L12.43 1.15 L12.84 1.30 L13.24 1.54 L13.61 1.85 L13.95 2.19 L14.27 2.55 L14.57 2.88 L14.87 3.18 L15.16 3.42 L15.48 3.59 L15.83 3.70 L16.21 3.74 L16.63 3.74 L17.08 3.71 L17.56 3.69 L18.04 3.68 L18.52 3.73 L18.97 3.84 L19.37 4.03 L19.71 4.29 L19.97 4.63 L20.16 5.03 L20.27 5.48 L20.32 5.96 L20.31 6.44 L20.29 6.92 L20.26 7.37 L20.26 7.79 L20.30 8.17 L20.41 8.52 L20.58 8.84 L20.82 9.13 L21.12 9.43 L21.45 9.73 L21.81 10.05 L22.15 10.39 L22.46 10.76 L22.70 11.16 L22.85 11.57Z'
+const Seal = () => (
+  <svg className="seal" viewBox="0 0 24 24" aria-hidden="true">
+    <path className="seal-bg" d={SEAL} />
+    <path className="seal-ck" d="m7.6 12.4 3 3 5.9-6.2" />
+  </svg>
+)
+const ArrowL = () => (
+  <svg className="ar al" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path className="ar-t" d="M19 12H6" /><path d="m11 6-6 6 6 6" /></svg>
+)
+const ArrowR = () => (
+  <svg className="ar arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path className="ar-t" d="M5 12h13" /><path d="m13 6 6 6-6 6" /></svg>
+)
 const Tick = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="m5 12.5 4.5 4.5L19 7.5" />
@@ -47,7 +60,8 @@ export default function App() {
   const closeRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => { localStorage.setItem(KEY, JSON.stringify([...done])) }, [done])
-  const toggle = (id: string) => setDone((p) => { const s = new Set(p); s.has(id) ? s.delete(id) : s.add(id); return s })
+  const [pop, setPop] = useState<string | null>(null)
+  const toggle = (id: string) => { setPop(id); setDone((p) => { const s = new Set(p); s.has(id) ? s.delete(id) : s.add(id); return s }) }
   const total = VIDEOS.length
   const pct = Math.round((done.size / total) * 100)
 
@@ -214,8 +228,8 @@ export default function App() {
                     <button type="button" className="link" onClick={() => setWatch(v.id)}>{v.title}</button>
                     <div className="meta">{v.channel} · {v.lang} · {v.topic}</div>
                   </div>
-                  <button type="button" className={'chk' + (d ? ' on' : '')} aria-pressed={d} aria-label={d ? `Marquer la vidéo ${v.n} comme non vue` : `Marquer la vidéo ${v.n} comme vue`} title={d ? 'Vue' : 'Marquer comme vue'} onClick={() => toggle(v.id)}>
-                    <Tick />
+                  <button type="button" className={'chk' + (d ? ' on' : '') + (pop === v.id ? ' pop' : '')} aria-pressed={d} aria-label={d ? `Marquer la vidéo ${v.n} comme non vue` : `Marquer la vidéo ${v.n} comme vue`} title={d ? 'Vue' : 'Marquer comme vue'} onClick={() => toggle(v.id)}>
+                    <Seal />
                   </button>
                 </div>
               )
@@ -255,10 +269,10 @@ export default function App() {
               <div><b>{cur.title}</b><small>{cur.channel} · {cur.lang}</small></div>
             </div>
             <div className="pacts">
-              <button type="button" className="btn" disabled={!prev} onClick={() => prev && setWatch(prev.id)}>Précédente</button>
-              <button type="button" className="btn" disabled={!next} onClick={() => next && setWatch(next.id)}>Suivante</button>
-              <button type="button" className={'btn' + (done.has(cur.id) ? ' on' : '')} aria-pressed={done.has(cur.id)} onClick={() => toggle(cur.id)}>
-                <Tick />{done.has(cur.id) ? 'Vue' : 'Marquer comme vue'}
+              <button type="button" className="btn" disabled={!prev} onClick={() => prev && setWatch(prev.id)}><ArrowL />Précédente</button>
+              <button type="button" className="btn" disabled={!next} onClick={() => next && setWatch(next.id)}>Suivante<ArrowR /></button>
+              <button type="button" className={'btn mark' + (done.has(cur.id) ? ' on' : '') + (pop === cur.id ? ' pop' : '')} aria-pressed={done.has(cur.id)} onClick={() => toggle(cur.id)}>
+                <Seal />{done.has(cur.id) ? 'Vue' : 'Marquer comme vue'}
               </button>
             </div>
           </div>
