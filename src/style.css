@@ -94,19 +94,14 @@ a{color:var(--ink)}
 .pring-bg{fill:none;stroke:var(--ink-4);stroke-width:2}
 .pring-fg{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-dasharray:50.27;transition:stroke-dashoffset .3s ease}
 .pring-n{font-size:12px;font-weight:600;letter-spacing:-.01em;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
-.hero-mark{display:none}
-.chips{display:none}
 @media (max-width:719px){
   .pring{display:flex}
   .mseen{display:none}
   .pbar{display:none}
   .header{gap:0}
-  .hero-mark{display:block;width:38px;height:23px;margin-bottom:16px}
-  .title{font-size:30px}
-  .fact{margin-top:10px}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-  .chips span{font-size:12px;line-height:1;font-weight:600;color:var(--ink-2);border:1px solid var(--hair);border-radius:999px;padding:6px 10px}
-  .intro{margin-top:14px;color:var(--ink-2)}
+  .title{font-size:27px;line-height:1.18}
+  .fact{margin-top:12px;font-size:13px}
+  .intro{margin-top:16px;color:var(--ink-2);line-height:23px}
 }
 .pscrim{position:fixed;inset:0;z-index:40;background:rgba(24,14,11,.45);display:flex;align-items:flex-end;justify-content:center}
 .psheet{width:100%;max-width:560px;background:var(--page);padding:6px 20px max(20px,env(safe-area-inset-bottom));max-height:70vh;overflow:auto;animation:sheetup .25s ease-out}

@@ -241,10 +241,8 @@ export default function App() {
     </div>
     <main className="card" lang="fr">
       <header className="header">
-        <svg className="hero-mark" viewBox="0 0 40 24" fill="none" aria-hidden="true"><path d="M2 20h36" stroke="var(--hair)" strokeWidth="2" strokeLinecap="round"/><path d="M4 20c6 0 8-16 16-16s10 16 16 16" stroke="var(--accent)" strokeWidth="2.2" strokeLinecap="round"/></svg>
         <h1 className="title">Réviser Probas &amp; Stats en vidéo</h1>
         <p className="fact">{total} vidéos, dans l'ordre du cours<span className="mseen"> · {done.size} sur {total} vues</span></p>
-        <div className="chips" aria-hidden="true"><span>4 chapitres</span><span>FR &amp; Darija</span><span>YouTube</span></div>
         <div className="pbar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Progression"><i style={{ width: `${pct}%` }} /></div>
         <p className="intro">
           Une playlist YouTube qui suit chapitre par chapitre le cours de Probabilités &amp; Statistique (Master BD2C M2). Toutes les vidéos sont en français ou en darija. Regarde-les dans l'ordre, du chapitre 1 au chapitre 4.
