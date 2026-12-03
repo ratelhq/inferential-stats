@@ -207,7 +207,9 @@ export default function App() {
         <div className="brand">
           <img src={asset(theme === 'dark' ? 'wordmark-dark.svg' : 'wordmark-light.svg')} alt="Inferential Statistics" />
         </div>
-        <span className="tcount">{done.size} sur {total} vues</span>
+        <div className="tprog" role="img" aria-label={`${done.size} sur ${total} vues`} title={`${done.size} sur ${total} vues`}>
+          {VIDEOS.map((v) => <i key={v.id} className={done.has(v.id) ? 'f' : ''} />)}
+        </div>
         <button type="button" className="theme" onClick={flip} aria-label={theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'} title={theme === 'dark' ? 'Mode clair' : 'Mode sombre'}>
           {theme === 'dark' ? (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
