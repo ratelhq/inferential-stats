@@ -207,6 +207,7 @@ export default function App() {
         <div className="brand">
           <img src={asset(theme === 'dark' ? 'wordmark-dark.svg' : 'wordmark-light.svg')} alt="Inferential Statistics" />
         </div>
+        <span className="tcount">{done.size} sur {total} vues</span>
         <button type="button" className="theme" onClick={flip} aria-label={theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'} title={theme === 'dark' ? 'Mode clair' : 'Mode sombre'}>
           {theme === 'dark' ? (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
@@ -278,7 +279,14 @@ export default function App() {
       </section>
 
       <button type="button" className={'totop' + (showTop && !cur ? ' show' : '')} onClick={goTop} aria-label="Remonter en haut de la page" title="Haut de page" tabIndex={showTop && !cur ? 0 : -1}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V6" /><path d="m6 11.5 6-6 6 6" /></svg>
+        <svg className="ttkey" viewBox="0 0 24 25.8" aria-hidden="true">
+          <path className="tt-edge" d={SEAL} transform="translate(0 2.6)" />
+          <g className="tt-face">
+            <path className="tt-bg" d={SEAL} />
+            <path className="tt-ar" d="M12 17.2V8.2" />
+            <path className="tt-ar" d="m7.4 12.4 4.6-4.6 4.6 4.6" />
+          </g>
+        </svg>
       </button>
 
       {cur && (

@@ -71,9 +71,10 @@ a{color:var(--ink)}
 .x svg{width:22px;height:22px}
 .xt{display:none}
 @media (min-width:720px){
-  .topbar{top:12px;margin:12px auto 0;max-width:min(980px,calc(100% - 48px));border:1px solid var(--hair);border-radius:999px;background:color-mix(in srgb,var(--page) 68%,transparent);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 6px 24px rgba(77,53,51,.08)}
-  .topbar.scrolled{background:color-mix(in srgb,var(--page) 82%,transparent)}
+  .topbar{top:12px;margin:12px auto 0;max-width:min(980px,calc(100% - 48px));border:1px solid var(--hair);border-bottom:2px solid var(--accent);background:var(--page);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .tcount{margin-left:auto;margin-right:14px;font-size:12px;line-height:1;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
 }
+@media (min-width:720px) and (max-width:899px){.tcount{display:none}}
 @media (min-width:720px){.title{font-size:36px}.card{padding:32px 36px 80px}.topbar-in{padding:0 28px 0 36px}}
 
 .grab{display:none}
@@ -123,13 +124,16 @@ a{color:var(--ink)}
 @media (max-width:719px){
   .topbar.scrolled{background:color-mix(in srgb,var(--page) 55%,transparent);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-bottom-color:transparent}
 }
-.totop{all:unset;cursor:pointer;position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--accent-ink);background:color-mix(in srgb,var(--page) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--hair);box-shadow:0 6px 18px rgba(77,53,51,.14);opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .22s ease,transform .22s ease,background .15s ease}
+.totop{all:unset;cursor:pointer;position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;width:48px;height:52px;display:flex;align-items:flex-start;justify-content:center;opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .22s ease,transform .22s ease;-webkit-tap-highlight-color:transparent}
 .totop.show{opacity:1;transform:none;pointer-events:auto}
-.totop:hover{background:var(--raised)}
-.totop:active{transform:scale(.94)}
-.totop:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.totop svg{width:20px;height:20px;transition:transform .2s ease}
-.totop:hover svg{transform:translateY(-2px)}
+.totop .ttkey{width:44px;height:auto;overflow:visible;display:block}
+.tt-edge{fill:var(--accent-ink)}
+.tt-bg{fill:var(--accent)}
+.tt-ar{fill:none;stroke:var(--on-accent);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.tt-face{transition:transform .12s ease}
+.totop:hover .tt-face{transform:translateY(-1px)}
+.totop:active .tt-face{transform:translateY(2.6px)}
+.totop:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:50%}
 @media (prefers-reduced-motion:reduce){.totop,.totop svg,.topbar{transition:none!important}}
 
 /* keep video smooth: no live blur layers over the page while a video plays */
