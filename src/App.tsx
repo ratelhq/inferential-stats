@@ -9,13 +9,14 @@ const PDF = 'guide-examen-v5.3.pdf'
 const YT_HOST = (() => { try { const q = new URLSearchParams(location.search).get('player'); if (q === 'youtube') localStorage.setItem('stats:player', 'youtube'); if (q === 'private') localStorage.removeItem('stats:player'); return localStorage.getItem('stats:player') === 'youtube' ? 'https://www.youtube.com' : 'https://www.youtube-nocookie.com' } catch { return 'https://www.youtube-nocookie.com' } })()
 const KEY = 'stats:v3'
 const OLD_KEY = 'stats:v2'
+const KNOWN = new Set(VIDEOS.map((v) => v.id))
 const LEGACY = ["razAek6dRlc", "_ip2dV_BUTM", "ZQ4F7LfSCWg", "GysL1Qpp1ZA", "SWmkdKxXf_I", "Pc5kJBkPDbo", "JP1QKbDUCUc", "0F7P75zXIVE", "67CihQ5qRGQ", "zktT6VbQ74w", "xMmfPUoBTtM", "1gMq2TJwSh0", "TPYwJGf_vZg", "obbgLyTmgsY", "4mIUw7b324Y", "T0sZmZ75qG8", "2aphaT3zbk8", "8P0f6d0mx2M", "CCxayNWjAjc", "J0rLwkU0b6Y", "FxREenh3fgE", "34pLkrfq1qc", "1R6CiXwEOKs", "7XtpTEW7AP8", "lumk-ZyfXyE", "1_c3DIqRpIs", "DgRgIJrd7UQ", "qWxJkq7QFWY", "YJonxf9r5iQ", "7dH9y2hNWIY", "oeyU5Ui5lQw", "f7gfCutYXbU", "-Xn1nmHjnHU", "cVpo6yuesuw", "UOcPyVSiEpk", "reo8fj8bwzM", "6rTUKQf3nrY", "6ATLYI2X_78"]
 const asset = (p: string) => import.meta.env.BASE_URL + p
 
 const load = (): string[] => {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || '')
-    if (Array.isArray(s)) return s.filter((x) => typeof x === 'string')
+    if (Array.isArray(s)) return s.filter((x) => typeof x === 'string' && KNOWN.has(x))
   } catch { /* fall through */ }
   try {
     const o = JSON.parse(localStorage.getItem(OLD_KEY) || '')
@@ -70,7 +71,7 @@ export default function App() {
     return () => window.removeEventListener('scroll', on)
   }, [])
   const goTop = () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' })
-  const [pw, setPw] = useState<number>(() => { const v = Number(localStorage.getItem('stats:pw')); return v > 0 ? v : 880 })
+  const [pw, setPw] = useState<number>(() => { const v = Number(localStorage.getItem('stats:pw')); return Number.isFinite(v) && v >= 560 && v <= 1400 ? v : 880 })
   const maxW = () => Math.max(560, Math.min(1400, window.innerWidth - 32, Math.floor((window.innerHeight - 32 - 190) * 16 / 9)))
   const rz = useRef<{ x: number; w: number } | null>(null)
   const rzDown = (e: React.PointerEvent) => { e.preventDefault(); (e.target as HTMLElement).setPointerCapture(e.pointerId); rz.current = { x: e.clientX, w: pw } }
@@ -144,33 +145,34 @@ export default function App() {
     ytVid.current = start
     let dead = false
     const w = window as any
+    const SANDBOX = 'allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox'
+    const mkFrame = (js: boolean) => {
+      const f = document.createElement('iframe')
+      f.src = `${YT_HOST}/embed/${ytVid.current}?autoplay=1&rel=0&modestbranding=1&playsinline=1&fs=1${js ? '&enablejsapi=1&origin=' + encodeURIComponent(window.location.origin) : ''}`
+      f.setAttribute('sandbox', SANDBOX)
+      f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin')
+      f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen')
+      f.setAttribute('allowfullscreen', '')
+      f.title = 'Vidéo'
+      return f
+    }
     const fallback = () => {
       host.innerHTML = ''
-      const f = document.createElement('iframe')
-      f.src = `${YT_HOST}/embed/${ytVid.current}?autoplay=1&rel=0&modestbranding=1&playsinline=1`
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
-      f.allowFullscreen = true
-      f.title = 'Vidéo'
-      host.appendChild(f)
+      host.appendChild(mkFrame(false))
     }
     readyRef.current = false
     setVidErr(false)
     const slow = window.setTimeout(() => { if (!dead && !readyRef.current) fallback() }, 8000)
     const make = () => {
       if (dead) return
-      const el = document.createElement('div')
       host.innerHTML = ''
-      host.appendChild(el)
-      ytRef.current = new w.YT.Player(el, {
-        host: YT_HOST,
-        videoId: start,
-        playerVars: { autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1, fs: 1, origin: window.location.origin },
+      const f = mkFrame(true)
+      host.appendChild(f)
+      ytRef.current = new w.YT.Player(f, {
         events: {
           onReady: (e: any) => {
             readyRef.current = true
             try { e.target.playVideo() } catch { /* ignore */ }
-            const f = e.target.getIframe?.() as HTMLIFrameElement | undefined
-            if (f) { f.allowFullscreen = true; f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen'); f.setAttribute('allowfullscreen', '') }
           },
           onStateChange: (e: any) => { if (e.data === 0) nextRef.current(); if (e.data === 1 || e.data === 3) setVidErr(false) },
           onError: () => setVidErr(true),
@@ -198,7 +200,7 @@ export default function App() {
       ytVid.current = id
       setVidErr(false)
       if (ytRef.current?.loadVideoById) ytRef.current.loadVideoById(id)
-      else { const f = ytHost.current?.querySelector('iframe'); if (f) f.src = `${YT_HOST}/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1` }
+      else { const f = ytHost.current?.querySelector('iframe'); if (f) f.src = `${YT_HOST}/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1&fs=1` }
     }
   }, [watch])
 
