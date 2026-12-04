@@ -11,6 +11,12 @@ const COURSE_PDFS = [
   { file: 'cours-probabilites-statistique-2026-2027.pdf', dl: 'Cours_Probabilites_Statistique_Moussaten_2026-2027.pdf', title: 'Probabilités & Statistique · Cours et exercices', sub: 'S. Moussaten · FSAC · 2026-2027 · 72 pages' },
   { file: 'cours-statistique-inferentielle-BD2C.pdf', dl: 'Cours_Statistique_Inferentielle_BD2C_Moussaten.pdf', title: 'Statistique inférentielle · Cours et exercices', sub: 'S. Moussaten · Master BD2C · 93 pages' },
 ]
+const SESSIONS = [
+  { n: 1, id: 'PYmJ378AJ78' },
+  { n: 2, id: 'PD94nw5cKuI' },
+  { n: 3, id: 'B4auv0EQZ2Y' },
+]
+const YT = (id: string) => `https://www.youtube.com/watch?v=${id}`
 const YT_HOST = (() => { try { const q = new URLSearchParams(location.search).get('player'); if (q === 'youtube') localStorage.setItem('stats:player', 'youtube'); if (q === 'private') localStorage.removeItem('stats:player'); return localStorage.getItem('stats:player') === 'youtube' ? 'https://www.youtube.com' : 'https://www.youtube-nocookie.com' } catch { return 'https://www.youtube-nocookie.com' } })()
 const KEY = 'stats:v3'
 const OLD_KEY = 'stats:v2'
@@ -279,7 +285,7 @@ export default function App() {
       <aside className="bar">
         <span className="strong">Comment l'utiliser</span>
         <span>
-          Les numéros suivent l'ordre du cours. Pour chaque vidéo : la chaîne, la langue et la section du cours qu'elle couvre. Clique sur le titre pour la regarder ici, puis coche-la quand elle est vue. Les TD de faculté marocaine (LangAdvance) sont au niveau licence, les vidéos de lycée (Yvan Monka, Les Bons Profs) reprennent les bases.
+          Les numéros suivent l'ordre du cours. Pour chaque vidéo : la chaîne, la langue et la section du cours qu'elle couvre. Clique sur le titre pour la regarder ici, puis coche-la quand elle est vue. La flèche à côté ouvre la vidéo sur YouTube. Les TD de faculté marocaine (LangAdvance) sont au niveau licence, les vidéos de lycée (Yvan Monka, Les Bons Profs) reprennent les bases.
         </span>
       </aside>
 
@@ -301,6 +307,9 @@ export default function App() {
                     <div className="meta">{v.channel} · {v.lang} · {v.topic}</div>
                     {v.note && <div className="vnote">{v.note}</div>}
                   </div>
+                  <a className="ytl" href={YT(v.id)} target="_blank" rel="noopener noreferrer" aria-label={`Ouvrir la vidéo ${v.n} sur YouTube`} title="Ouvrir sur YouTube">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 4h6v6" /><path d="M20 4 10 14" /><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
+                  </a>
                   <button type="button" className={'chk' + (d ? ' on' : '') + (pop === v.id ? ' pop' : '')} aria-pressed={d} aria-label={d ? `Marquer la vidéo ${v.n} comme non vue` : `Marquer la vidéo ${v.n} comme vue`} title={d ? 'Vue' : 'Marquer comme vue'} onClick={() => toggle(v.id)}>
                     <Seal />
                   </button>
@@ -343,6 +352,32 @@ export default function App() {
               <a href={asset(TABLES)} download="Tables_Statistiques_BD2C.pdf">Télécharger</a>
             </span>
           </div>
+        </div>
+      </section>
+
+      <section className="group">
+        <hgroup className="ghead">
+          <p className="glabel">Sources et références</p>
+          <h2 className="gheading">D'où vient cette playlist</h2>
+        </hgroup>
+        <p className="sub" style={{ margin: 0 }}>
+          La playlist suit le cours de Probabilités &amp; Statistique de S. Moussaten (Master BD2C, 2026-2027, PDF en haut de page) et les 3 sessions en ligne du professeur, publiées sur Class Organizer.
+        </p>
+        <div className="pdfs">
+          {SESSIONS.map((s) => (
+            <div className="pdfcard" key={s.id}>
+              <span className="pdf-ic" aria-hidden="true">
+                <svg className="play-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg>
+              </span>
+              <span className="pdf-meta">
+                <span className="pdf-title">Session {s.n} · Statistiques inférentielles</span>
+                <span className="pdf-sub">Session en ligne du professeur · Class Organizer · YouTube</span>
+              </span>
+              <span className="pdf-actions">
+                <a href={YT(s.id)} target="_blank" rel="noopener noreferrer">Ouvrir</a>
+              </span>
+            </div>
+          ))}
         </div>
       </section>
 

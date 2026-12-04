@@ -139,6 +139,11 @@ a{color:var(--ink)}
 }
 @media (max-width:420px){.brand img{height:11px}}
 
+.ytl{flex:0 0 auto;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--ink-4);-webkit-tap-highlight-color:transparent}
+.ytl:hover{color:var(--accent)}
+.ytl:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ytl svg{width:16px;height:16px}
+.pdf-ic .play-ic{width:14px;height:14px;display:block}
 .chk{all:unset;cursor:pointer;flex:0 0 auto;width:30px;height:30px;margin-top:0;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--ink-4)}
 .chk:hover{color:var(--accent)}
 .chk:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
